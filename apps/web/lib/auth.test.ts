@@ -141,7 +141,7 @@ describe("safeNext", () => {
     ["non-string", ["/a"]],
     ["undefined", undefined],
   ])("falls back for %s", (_label, p) => {
-    expect(safeNext(p)).toBe("/profile");
+    expect(safeNext(p)).toBe("/lessons");
   });
 
   it("does not treat lookalike prefixes as auth pages", () => {
@@ -192,23 +192,23 @@ describe("authRedirect", () => {
   });
 
   it("handles onboarding", () => {
-    expect(authRedirect({ ...anon, pathname: "/onboarding" })).toBe("/login?next=%2Fprofile");
+    expect(authRedirect({ ...anon, pathname: "/onboarding" })).toBe("/login?next=%2Flessons");
     expect(authRedirect({ ...noProfile, pathname: "/onboarding" })).toBeNull();
     expect(authRedirect({ ...full, pathname: "/onboarding", search: "?next=/review" })).toBe(
       "/review",
     );
     expect(
       authRedirect({ ...full, pathname: "/onboarding", search: "?next=https://evil.example" }),
-    ).toBe("/profile");
+    ).toBe("/lessons");
   });
 
   it("bounces signed-in users away from login and signup", () => {
     expect(authRedirect({ ...anon, pathname: "/login" })).toBeNull();
     expect(authRedirect({ ...anon, pathname: "/signup" })).toBeNull();
     expect(authRedirect({ ...full, pathname: "/login", search: "?next=/review" })).toBe("/review");
-    expect(authRedirect({ ...full, pathname: "/signup" })).toBe("/profile");
+    expect(authRedirect({ ...full, pathname: "/signup" })).toBe("/lessons");
     expect(authRedirect({ ...noProfile, pathname: "/signup", search: "?completed=intro" })).toBe(
-      "/onboarding?next=%2Fprofile",
+      "/onboarding?next=%2Flessons",
     );
   });
 });
@@ -233,6 +233,7 @@ describe("needsProxySession", () => {
     expect(needsProxySession("/signup")).toBe(true);
     expect(needsProxySession("/onboarding")).toBe(true);
     expect(needsProxySession("/lesson/intro")).toBe(true);
+    expect(needsProxySession("/lessons")).toBe(true);
     expect(needsProxySession("/modules/start-here")).toBe(true);
   });
 

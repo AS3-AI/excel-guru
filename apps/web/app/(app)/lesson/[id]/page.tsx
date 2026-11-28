@@ -10,6 +10,7 @@ import { Logo } from "@/components/SiteChrome";
 import { Icon } from "@/components/icons";
 import { VideoModal } from "@/components/VideoModal";
 import { LeaderboardRank } from "@/components/LeaderboardRank";
+import { MODULES_HREF, PROFILE_HREF, levelSlug } from "@/lib/nav-links";
 import { Player } from "./Player";
 import { TopbarProgress } from "./TopbarProgress";
 import type { LessonNavItem } from "./LessonList";
@@ -75,17 +76,28 @@ export default async function LessonPage({ params }: Props) {
     access.completedLessonIds.length === 1 &&
     !access.completedLessonIds.includes(id);
   const completionById = new Map(completedRows.map((row) => [row.lesson_id, row]));
+  const syllabus = getSyllabus();
+  const currentLevel = syllabus.find((level) => level.topics.some((topic) => topic.lesson === id));
   // The whole course index; topics without a written lesson show as "Coming soon".
-  const lessons: LessonNavItem[] = getSyllabus().flatMap((level) =>
+  const lessons: LessonNavItem[] = syllabus.flatMap((level) =>
     level.topics.map((topic, i) => {
       const item = topic.lesson ? getLesson(topic.lesson) : null;
       const base = { n: topic.n, ...(i === 0 ? { level: level.title } : {}) };
       if (!item) return { ...base, id: `soon-${topic.n}`, title: topic.title, comingSoon: true };
       const completion = completionById.get(item.id);
+      const itemAllowed = decideLessonAccess({
+        lessonId: item.id,
+        userId: user?.id ?? null,
+        completedLessonIds: access?.completedLessonIds ?? [],
+        openedLessonIds: access?.openedLessonIds ?? [],
+        premium: access?.premium,
+        groupPremium: access?.groupPremium,
+      }).allowed;
       return {
         ...base,
         id: item.id,
         title: item.title,
+        locked: !itemAllowed,
         ...(completion
           ? {
               lastCompletedAt: completion.completed_at,
@@ -95,6 +107,13 @@ export default async function LessonPage({ params }: Props) {
       };
     }),
   );
+
+  const rawName =
+    access?.firstName ||
+    (typeof user?.user_metadata?.first_name === "string"
+      ? user.user_metadata.first_name.trim()
+      : "");
+  const avatarChar = rawName ? rawName.charAt(0).toUpperCase() : "";
 
   return (
     <div className={`pl-page ${plPageClasses}`}>
@@ -113,6 +132,12 @@ export default async function LessonPage({ params }: Props) {
         >
           <Link href="/">Home</Link>
           <Icon name="chevronRight" size={14} />
+          <Link
+            href={currentLevel ? `${MODULES_HREF}#${levelSlug(currentLevel.title)}` : MODULES_HREF}
+          >
+            {currentLevel ? currentLevel.title : "Curriculum"}
+          </Link>
+          <Icon name="chevronRight" size={14} />
           <span aria-current="page">{lesson.title}</span>
         </nav>
         <div className="ml-auto flex flex-wrap items-center gap-s3 min-w-0 max-w-full">
@@ -127,6 +152,16 @@ export default async function LessonPage({ params }: Props) {
             Workbook
           </a>
           {user && <LeaderboardRank />}
+          {user && (
+            <Link
+              href={PROFILE_HREF}
+              aria-label="Profile"
+              title={rawName ? `${rawName} — Profile` : "Profile"}
+              className="grid place-items-center w-[34px] h-[34px] rounded-[50%] bg-mint [border:2px_solid_var(--ink)] [box-shadow:2px_2px_0_var(--ink)] text-ink font-heading text-[0.88rem] font-bold uppercase no-underline shrink-0 [transition:transform_var(--d1)_var(--ease),_box-shadow_var(--d1)_var(--ease),_background-color_var(--d1)_var(--ease)] hover:bg-butter hover:-translate-x-[1px] hover:-translate-y-[1px] hover:[box-shadow:3px_3px_0_var(--ink)]"
+            >
+              {avatarChar || <Icon name="user" size={16} />}
+            </Link>
+          )}
         </div>
       </header>
       <Player

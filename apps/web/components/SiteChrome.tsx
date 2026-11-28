@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MARKETING_LINKS, type NavKey } from "@/lib/nav-links";
+import { MARKETING_LINKS, MODULES_HREF, SANDBOX_HREF, type NavKey } from "@/lib/nav-links";
 import { SiteHeaderActions } from "./SiteHeaderActions";
 
 export function Logo() {
@@ -56,6 +56,8 @@ export function SiteFooter() {
         </p>
         <nav aria-label="Footer">
           <Link href="/lesson/intro">Free lesson</Link>
+          <Link href={MODULES_HREF}>Curriculum</Link>
+          <Link href={SANDBOX_HREF}>Practice sheet</Link>
           <Link href="/learn">Guides</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/help">Help</Link>
