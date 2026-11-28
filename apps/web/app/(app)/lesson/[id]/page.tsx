@@ -10,6 +10,7 @@ import { Logo } from "@/components/SiteChrome";
 import { Icon } from "@/components/icons";
 import { VideoModal } from "@/components/VideoModal";
 import { LeaderboardRank } from "@/components/LeaderboardRank";
+import { PROFILE_HREF } from "@/lib/nav-links";
 import { Player } from "./Player";
 import { TopbarProgress } from "./TopbarProgress";
 import type { LessonNavItem } from "./LessonList";
@@ -96,6 +97,13 @@ export default async function LessonPage({ params }: Props) {
     }),
   );
 
+  const rawName =
+    access?.firstName ||
+    (typeof user?.user_metadata?.first_name === "string"
+      ? user.user_metadata.first_name.trim()
+      : "");
+  const avatarChar = rawName ? rawName.charAt(0).toUpperCase() : "";
+
   return (
     <div className={`pl-page ${plPageClasses}`}>
       <header className={plTopClasses}>
@@ -127,6 +135,16 @@ export default async function LessonPage({ params }: Props) {
             Workbook
           </a>
           {user && <LeaderboardRank />}
+          {user && (
+            <Link
+              href={PROFILE_HREF}
+              aria-label="Profile"
+              title={rawName ? `${rawName} — Profile` : "Profile"}
+              className="grid place-items-center w-[34px] h-[34px] rounded-[50%] bg-mint [border:2px_solid_var(--ink)] [box-shadow:2px_2px_0_var(--ink)] text-ink font-heading text-[0.88rem] font-bold uppercase no-underline shrink-0 [transition:transform_var(--d1)_var(--ease),_box-shadow_var(--d1)_var(--ease),_background-color_var(--d1)_var(--ease)] hover:bg-butter hover:-translate-x-[1px] hover:-translate-y-[1px] hover:[box-shadow:3px_3px_0_var(--ink)]"
+            >
+              {avatarChar || <Icon name="user" size={16} />}
+            </Link>
+          )}
         </div>
       </header>
       <Player

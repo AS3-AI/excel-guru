@@ -20,7 +20,11 @@ export async function loadLessonAccess(
       .eq("user_id", userId),
     admin.from("lesson_opens").select("lesson_id").eq("user_id", userId),
     admin.from("subscriptions").select("period_end").eq("user_id", userId).eq("status", "active"),
-    admin.from("profiles").select("group_id,invited").eq("user_id", userId).maybeSingle(),
+    admin
+      .from("profiles")
+      .select("group_id,invited,first_name")
+      .eq("user_id", userId)
+      .maybeSingle(),
   ]);
   if (progress.error || opens.error || subscriptions.error || profile.error)
     throw new Error("Lesson access is temporarily unavailable");
@@ -41,6 +45,8 @@ export async function loadLessonAccess(
     groupPremium = data?.has_paid_access === true;
   }
   const invited = profile.data?.invited === true;
+  const firstName =
+    typeof profile.data?.first_name === "string" ? profile.data.first_name.trim() : null;
   // Invited learners are treated like a paid group: no paywall.
   groupPremium = groupPremium || invited;
   return {
@@ -58,6 +64,7 @@ export async function loadLessonAccess(
     premium,
     groupPremium,
     invited,
+    firstName,
   };
 }
 

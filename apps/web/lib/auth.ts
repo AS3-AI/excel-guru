@@ -1,7 +1,7 @@
 // Pure auth helpers: form validation, username rules, redirect decisions.
 // No Next or Supabase imports, so everything here is unit-tested in auth.test.ts.
 
-export const DEFAULT_AFTER_AUTH = "/profile";
+export const DEFAULT_AFTER_AUTH = "/lessons";
 
 /** Routes that need a signed-in learner with a profile row. */
 export const PROTECTED_PREFIXES = ["/profile", "/review", "/admin"] as const;
@@ -172,7 +172,8 @@ export function needsProfileCheck(pathname: string): boolean {
 /** Whether proxy must check or refresh the Supabase session for this route. */
 export function needsProxySession(pathname: string): boolean {
   return (
-    isProtected(pathname) || matches(pathname, [...AUTH_PAGES, ONBOARDING, "/lesson", "/modules"])
+    isProtected(pathname) ||
+    matches(pathname, [...AUTH_PAGES, ONBOARDING, "/lesson", "/lessons", "/modules"])
   );
 }
 
