@@ -545,6 +545,19 @@ export function ProfileClient({
               {hasAccuracyData ? `${averageAccuracy}% Learning Rate` : "No Accuracy Yet"}
             </a>
           </div>
+          <div className="flex flex-wrap items-center gap-s3 mt-s3">
+            <Link className="btn btn-sm" href={nextRecommendedHref}>
+              {completedCount === 0
+                ? "Start Lesson 1"
+                : completedCount >= totalLessons
+                  ? "Review Formulas"
+                  : "Continue Learning"}{" "}
+              <Icon name="arrowRight" size={14} />
+            </Link>
+            <Link className="btn btn-sm btn-quiet" href="/modules">
+              All Lessons
+            </Link>
+          </div>
         </div>
 
         {/* Real Course Track Badges on Right Side */}

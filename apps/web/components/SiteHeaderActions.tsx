@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { MARKETING_LINKS, type NavKey } from "@/lib/nav-links";
+import { LESSONS_HREF, MARKETING_LINKS, type NavKey } from "@/lib/nav-links";
 import { createClient } from "@/lib/supabase/client";
 import { Icon } from "./icons";
 
@@ -39,15 +39,25 @@ export function SiteHeaderActions({
   if (signedIn) {
     return (
       <>
+        {!minimal && (
+          <Link
+            href={LESSONS_HREF}
+            className="nav-lessons-mobile"
+            aria-current={current === "lessons" ? "page" : undefined}
+          >
+            Lessons
+          </Link>
+        )}
         <Link
           href="/profile"
           className="nav-profile-link"
+          aria-label="Profile"
           aria-current={current === "profile" ? "page" : undefined}
         >
           <span className="avatar" aria-hidden="true">
             <Icon name="user" size={13} />
           </span>
-          Profile
+          <span className="nav-profile-label">Profile</span>
         </Link>
         {!minimal && (
           <details className="menu menu-mobile">
@@ -79,6 +89,13 @@ export function SiteHeaderActions({
 
   return (
     <>
+      <Link
+        href={LESSONS_HREF}
+        className="nav-lessons-mobile"
+        aria-current={current === "lessons" ? "page" : undefined}
+      >
+        Lessons
+      </Link>
       <Link className="hide-sm" href="/login">
         Log in
       </Link>

@@ -36,7 +36,7 @@ import { ShortcutStep as ShortcutPractice, shortcutSkipOutcome } from "./steps/S
 import { LessonList, type LessonNavItem } from "./LessonList";
 import { LESSON_PROGRESS_EVENT, type LessonProgressDetail } from "./TopbarProgress";
 import { answerPointsVisible } from "@/lib/leaderboard";
-import { PROFILE_HREF } from "@/lib/nav-links";
+import { MODULES_HREF, PROFILE_HREF } from "@/lib/nav-links";
 import { Icon } from "@/components/icons";
 import { Doodle } from "@/components/Doodles";
 
@@ -336,10 +336,8 @@ export function Player({
   useEffect(() => {
     if (celebrate) {
       continueRef.current?.focus({ preventScroll: true });
-      const timer = window.setTimeout(() => router.push(completionDestination), 2500);
-      return () => window.clearTimeout(timer);
     }
-  }, [celebrate, completionDestination, router]);
+  }, [celebrate]);
   useEffect(() => {
     if (!celebrate && !state.complete) {
       lastCommitCell.current = null;
@@ -873,17 +871,28 @@ export function Player({
               {saveNote}
             </p>
           )}
-          <button
-            ref={continueRef}
-            className={`btn pl-key pl-key-enter ${plKeyClasses}
+          <div className="flex flex-wrap items-center gap-s3">
+            <button
+              ref={continueRef}
+              className={`btn pl-key pl-key-enter ${plKeyClasses}
           [&.pl-key-enter]:[--btn-bg:var(--primary)] [&.pl-key-enter]:[--btn-fg:var(--primary-ink)]
           [&.pl-key-enter]:[--btn-edge:var(--primary-strong)] [&.pl-key-enter]:min-w-[9em]
           [&.pl-key-enter:hover]:[--btn-bg:var(--primary-strong)]`}
-            aria-keyshortcuts="Enter"
-            onClick={() => router.push(completionDestination)}
-          >
-            Continue <span aria-hidden="true">⏎</span>
-          </button>
+              aria-keyshortcuts="Enter"
+              onClick={() => router.push(completionDestination)}
+            >
+              {nextLessonId || signedOutIntro ? "Continue" : "Finish"}{" "}
+              <span aria-hidden="true">⏎</span>
+            </button>
+            <Link className={`btn pl-key ${plKeyClasses}`} href={MODULES_HREF}>
+              All lessons
+            </Link>
+            {signedIn && (
+              <Link className={`btn pl-key ${plKeyClasses}`} href={PROFILE_HREF}>
+                Back to profile
+              </Link>
+            )}
+          </div>
         </main>
       ) : (
         <main

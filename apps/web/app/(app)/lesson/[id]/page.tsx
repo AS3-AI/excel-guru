@@ -10,7 +10,7 @@ import { Logo } from "@/components/SiteChrome";
 import { Icon } from "@/components/icons";
 import { VideoModal } from "@/components/VideoModal";
 import { LeaderboardRank } from "@/components/LeaderboardRank";
-import { PROFILE_HREF } from "@/lib/nav-links";
+import { MODULES_HREF, PROFILE_HREF, levelSlug } from "@/lib/nav-links";
 import { Player } from "./Player";
 import { TopbarProgress } from "./TopbarProgress";
 import type { LessonNavItem } from "./LessonList";
@@ -76,17 +76,28 @@ export default async function LessonPage({ params }: Props) {
     access.completedLessonIds.length === 1 &&
     !access.completedLessonIds.includes(id);
   const completionById = new Map(completedRows.map((row) => [row.lesson_id, row]));
+  const syllabus = getSyllabus();
+  const currentLevel = syllabus.find((level) => level.topics.some((topic) => topic.lesson === id));
   // The whole course index; topics without a written lesson show as "Coming soon".
-  const lessons: LessonNavItem[] = getSyllabus().flatMap((level) =>
+  const lessons: LessonNavItem[] = syllabus.flatMap((level) =>
     level.topics.map((topic, i) => {
       const item = topic.lesson ? getLesson(topic.lesson) : null;
       const base = { n: topic.n, ...(i === 0 ? { level: level.title } : {}) };
       if (!item) return { ...base, id: `soon-${topic.n}`, title: topic.title, comingSoon: true };
       const completion = completionById.get(item.id);
+      const itemAllowed = decideLessonAccess({
+        lessonId: item.id,
+        userId: user?.id ?? null,
+        completedLessonIds: access?.completedLessonIds ?? [],
+        openedLessonIds: access?.openedLessonIds ?? [],
+        premium: access?.premium,
+        groupPremium: access?.groupPremium,
+      }).allowed;
       return {
         ...base,
         id: item.id,
         title: item.title,
+        locked: !itemAllowed,
         ...(completion
           ? {
               lastCompletedAt: completion.completed_at,
@@ -120,6 +131,12 @@ export default async function LessonPage({ params }: Props) {
           aria-label="Breadcrumb"
         >
           <Link href="/">Home</Link>
+          <Icon name="chevronRight" size={14} />
+          <Link
+            href={currentLevel ? `${MODULES_HREF}#${levelSlug(currentLevel.title)}` : MODULES_HREF}
+          >
+            {currentLevel ? currentLevel.title : "Curriculum"}
+          </Link>
           <Icon name="chevronRight" size={14} />
           <span aria-current="page">{lesson.title}</span>
         </nav>

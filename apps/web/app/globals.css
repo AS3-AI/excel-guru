@@ -828,7 +828,8 @@
     }
   }
 
-  .menu-mobile {
+  .menu-mobile,
+  .nav-lessons-mobile {
     display: none;
   }
 
@@ -854,8 +855,21 @@
       display: none;
     }
 
+    .nav-lessons-mobile {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
     .menu-mobile {
       display: block;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .nav-profile-label {
+      display: none;
     }
   }
 

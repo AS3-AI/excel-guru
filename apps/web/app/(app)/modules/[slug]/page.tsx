@@ -68,6 +68,8 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <Icon name="chevronRight" size={14} />
+          <Link href="/modules">Curriculum</Link>
+          <Icon name="chevronRight" size={14} />
           <span aria-current="page">{module.title}</span>
         </nav>
         <header
