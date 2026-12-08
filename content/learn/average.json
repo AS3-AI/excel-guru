@@ -3,7 +3,7 @@
   "fn": "AVERAGE",
   "title": "How to use AVERAGE in Excel",
   "description": "Learn how to calculate averages in Excel with the AVERAGE function. See clear examples, avoid common mistakes, and practice hands-on.",
-  "syntax": "=AVERAGE(number1, [number2], â€¦)",
+  "syntax": "=AVERAGE(number1, [number2], …)",
   "args": [
     {
       "name": "number1",
@@ -43,6 +43,6 @@
       "text": "Excel ignores empty cells, but it counts cells that contain `0`. If you enter `0` for a missed day, it pulls the average down. Leave the cell blank if you want Excel to skip it. Also note that a range with no numbers returns a `#DIV/0!` error."
     }
   ],
-  "lessonId": "intro",
-  "related": ["sum"]
+  "lessonId": "average-min-max",
+  "related": ["sum", "round", "countif"]
 }

@@ -12,6 +12,7 @@ import { VideoModal } from "@/components/VideoModal";
 import { LeaderboardRank } from "@/components/LeaderboardRank";
 import { MODULES_HREF, PROFILE_HREF, levelSlug } from "@/lib/nav-links";
 import { Player } from "./Player";
+import { LessonPreview } from "./LessonPreview";
 import { TopbarProgress } from "./TopbarProgress";
 import type { LessonNavItem } from "./LessonList";
 
@@ -23,11 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const lesson = getLesson(id);
   if (!lesson) return {};
-  const title = lesson.title;
-  const description = `Practice ${lesson.title} in Excel with interactive browser-based spreadsheet exercises, real-time formula evaluation, and instant grading.`;
+  const title = `${lesson.title}: Interactive Excel Lesson`;
+  const description = (
+    lesson.goal ??
+    `Practise ${lesson.title} in Excel with interactive exercises and instant grading.`
+  ).slice(0, 160);
   return {
     title,
     description,
+    alternates: { canonical: `/lesson/${lesson.id}` },
     openGraph: { title, description },
   };
 }
@@ -40,6 +45,8 @@ export default async function LessonPage({ params }: Props) {
   const {
     data: { user },
   } = session ? await session.auth.getUser() : { data: { user: null } };
+  // Signed out (visitors and search engines): a public preview instead of a redirect to sign-up.
+  if (!user) return <LessonPreview lesson={lesson} />;
   let decision = decideLessonAccess({
     lessonId: id,
     userId: user?.id ?? null,

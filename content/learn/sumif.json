@@ -59,6 +59,6 @@
       "text": "When your criteria uses comparison operators such as `\u003e`, `\u003c`, or `\u003c\u003e`, you must enclose both the operator and the number in quotation marks, like `\"\u003e50\"`. Writing `=SUMIF(B2:B5, \u003e50)` without quotes causes a syntax error. To combine an operator with a cell reference such as `C1`, join them with an ampersand: `\"\u003e\"\u0026C1`."
     }
   ],
-  "lessonId": "intro",
-  "related": ["sum", "countif"]
+  "lessonId": "sumif",
+  "related": ["sumifs", "countif", "sum"]
 }

@@ -56,9 +56,10 @@ export function SiteFooter() {
         </p>
         <nav aria-label="Footer">
           <Link href="/lesson/intro">Free lesson</Link>
-          <Link href={MODULES_HREF}>Curriculum</Link>
+          <Link href={MODULES_HREF}>Excel course</Link>
+          <Link href="/excel-exercises">Excel exercises</Link>
           <Link href={SANDBOX_HREF}>Practice sheet</Link>
-          <Link href="/learn">Guides</Link>
+          <Link href="/learn">Excel formulas</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/help">Help</Link>
           <Link href="/privacy">Privacy</Link>

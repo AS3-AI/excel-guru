@@ -1,0 +1,55 @@
+{
+  "slug": "countifs",
+  "fn": "COUNTIFS",
+  "title": "How to use COUNTIFS in Excel",
+  "description": "Count rows that meet several conditions with COUNTIFS in Excel. Syntax, examples with text and numbers, and the mistakes that give wrong counts.",
+  "syntax": "=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...)",
+  "args": [
+    {
+      "name": "criteria_range1",
+      "required": true,
+      "text": "The first column to test."
+    },
+    {
+      "name": "criteria1",
+      "required": true,
+      "text": "The condition for that column, such as `\"Pune\"` or `\">=40\"`."
+    },
+    {
+      "name": "criteria_range2, criteria2",
+      "required": false,
+      "text": "More column/condition pairs. A row counts only if every condition is true."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What COUNTIFS does",
+      "text": "**COUNTIFS** counts the rows that pass all of your conditions at once. Where **COUNTIF** answers \"how many in Pune?\", COUNTIFS answers \"how many in Pune scored 40 or more?\"."
+    },
+    {
+      "heading": "Count with a text and a number condition",
+      "text": "Rows 2 and 6 are both in Pune with a score of 40 or more, so the count is 2. Chitra is in Pune but scored 35, so she is left out.",
+      "grid": [
+        ["Student", "City", "Score"],
+        ["Asha", "Pune", 72],
+        ["Ben", "Delhi", 55],
+        ["Chitra", "Pune", 35],
+        ["Dev", "Delhi", 41],
+        ["Esha", "Pune", 40],
+        ["", "Count", null]
+      ],
+      "formula": "=COUNTIFS(B2:B6,\"Pune\",C2:C6,\">=40\")",
+      "result": 2
+    },
+    {
+      "heading": "Point the condition at a cell",
+      "text": "Instead of typing `\"Pune\"` into the formula, put the city in a cell and refer to it: `=COUNTIFS(B2:B6,F1,C2:C6,\">=\"&F2)`. Change the cell and the count updates. Join an operator to a cell with `&`, as in `\">=\"&F2`."
+    },
+    {
+      "heading": "Common mistake: expecting OR logic",
+      "text": "COUNTIFS joins conditions with **AND**. To count Pune **or** Delhi, add two counts: `=COUNTIF(B2:B6,\"Pune\")+COUNTIF(B2:B6,\"Delhi\")`."
+    }
+  ],
+  "lessonId": "countif",
+  "related": ["countif", "sumifs", "if"]
+}

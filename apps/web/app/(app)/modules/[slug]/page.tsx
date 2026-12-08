@@ -21,6 +21,9 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // ponytail: these pages match lessons by MODULES title, which no lesson uses any more, so they
+    // list nothing; noindex until they are rebuilt on the syllabus levels.
+    robots: { index: false, follow: true },
     openGraph: { title, description },
   };
 }

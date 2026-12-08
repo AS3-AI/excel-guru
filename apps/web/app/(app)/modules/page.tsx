@@ -7,11 +7,17 @@ import { getLesson, getOrder, getSyllabus } from "@/lib/lessons";
 import { LESSONS_HREF, levelSlug } from "@/lib/nav-links";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { JsonLd } from "@/components/JsonLd";
+import { STATIC_METADATA, breadcrumbLd, courseLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Curriculum & All Lessons — Excel Eazy",
-  description:
-    "Browse all interactive Excel lessons from basics and everyday essentials to lookups, dynamic arrays, and AI.",
+  title: STATIC_METADATA.course.title,
+  description: STATIC_METADATA.course.description,
+  alternates: { canonical: "/modules" },
+  openGraph: {
+    title: STATIC_METADATA.course.title,
+    description: STATIC_METADATA.course.description,
+  },
 };
 
 export const dynamic = "force-dynamic";
@@ -49,6 +55,13 @@ export default async function ModulesIndexPage() {
   return (
     <>
       <SiteHeader signedIn={!!user} />
+      <JsonLd data={courseLd(syllabus)} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Excel course", path: "/modules" },
+        ])}
+      />
       <main className="wrap pt-s7 pb-s9 max-w-[1040px] m-[0_auto]" id="main">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
@@ -61,10 +74,12 @@ export default async function ModulesIndexPage() {
             <p className="eyebrow">
               <span className="ref">fx</span>Full Curriculum
             </p>
-            <h1>All Excel Lessons</h1>
+            <h1>Excel course: every lesson, beginner to advanced</h1>
             <p className="lead mb-s4">
-              {totalCount} interactive lessons across {syllabus.length} levels — pick up where you
-              left off or jump straight to any topic.
+              {totalCount} interactive Excel lessons across {syllabus.length} levels, from your
+              first formula to lookups, pivot tables, dynamic arrays and Excel with AI. Each one
+              runs in a live spreadsheet. Pick up where you left off or jump to any topic, or warm
+              up with the <Link href="/excel-exercises">Excel practice exercises</Link>.
             </p>
             <div className="flex items-center gap-s3 text-muted text-ledger-sm [&_.meter]:w-[180px]">
               <div

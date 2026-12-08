@@ -1,0 +1,70 @@
+{
+  "slug": "sumifs",
+  "fn": "SUMIFS",
+  "title": "How to use SUMIFS in Excel",
+  "description": "Learn SUMIFS in Excel to add numbers that meet two or more conditions, with syntax, worked examples, date ranges and common mistakes.",
+  "syntax": "=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)",
+  "args": [
+    {
+      "name": "sum_range",
+      "required": true,
+      "text": "The cells to add. Note it comes **first** in SUMIFS, unlike SUMIF."
+    },
+    {
+      "name": "criteria_range1",
+      "required": true,
+      "text": "The cells to test against the first condition. It must be the same size as `sum_range`."
+    },
+    {
+      "name": "criteria1",
+      "required": true,
+      "text": "The first condition, such as `\"North\"`, `\">=100\"` or a cell reference."
+    },
+    {
+      "name": "criteria_range2, criteria2",
+      "required": false,
+      "text": "More range/condition pairs. A row is added only if it meets **all** of them."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What SUMIFS does",
+      "text": "**SUMIFS** adds the numbers in one column, but only for rows that pass every condition you list. Use it for questions like \"total tea sales in the North\" or \"spending on travel in March\"."
+    },
+    {
+      "heading": "Sum with two conditions",
+      "text": "The formula adds column C only where the region is North **and** the product is Tea: 120 + 60.",
+      "grid": [
+        ["Region", "Product", "Sales"],
+        ["North", "Tea", 120],
+        ["South", "Tea", 80],
+        ["North", "Coffee", 200],
+        ["North", "Tea", 60],
+        ["South", "Coffee", 150],
+        ["", "Total", null]
+      ],
+      "formula": "=SUMIFS(C2:C6,A2:A6,\"North\",B2:B6,\"Tea\")",
+      "result": 180
+    },
+    {
+      "heading": "Sum between two numbers",
+      "text": "Use the same column twice to set a range. This adds orders of at least 100 and below 200.",
+      "grid": [
+        ["Order", "Amount"],
+        [1, 90],
+        [2, 150],
+        [3, 120],
+        [4, 240],
+        ["Total", null]
+      ],
+      "formula": "=SUMIFS(B2:B5,B2:B5,\">=100\",B2:B5,\"<200\")",
+      "result": 270
+    },
+    {
+      "heading": "Common mistake: argument order",
+      "text": "In **SUMIF** the range to add goes last; in **SUMIFS** it goes first. Mixing them up returns a wrong total or an error. Also check that every range has the same number of rows: `C2:C6` with `A2:A7` gives `#VALUE!`."
+    }
+  ],
+  "lessonId": "sumif",
+  "related": ["sumif", "countifs", "countif"]
+}

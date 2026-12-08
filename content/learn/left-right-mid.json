@@ -57,6 +57,6 @@
       "text": "Text functions always return text strings, even when the characters look like numbers. If you extract digits like `940`, formulas like `SUM` will ignore that cell. Remember also that Excel uses 1-based indexing, so the first character is always 1, not 0. To use extracted digits in calculations, wrap your formula in `VALUE`, such as `=VALUE(RIGHT(A2, 3))`."
     }
   ],
-  "lessonId": "intro",
-  "related": ["sum"]
+  "lessonId": "left-right-mid",
+  "related": ["trim", "concatenate", "textjoin"]
 }

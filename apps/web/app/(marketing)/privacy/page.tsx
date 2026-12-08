@@ -6,6 +6,7 @@ import { STATIC_METADATA } from "@/lib/seo";
 export const metadata: Metadata = {
   title: STATIC_METADATA.privacy.title,
   description: STATIC_METADATA.privacy.description,
+  alternates: { canonical: "/privacy" },
   openGraph: {
     title: STATIC_METADATA.privacy.title,
     description: STATIC_METADATA.privacy.description,

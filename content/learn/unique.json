@@ -1,0 +1,56 @@
+{
+  "slug": "unique",
+  "fn": "UNIQUE",
+  "title": "How to use the UNIQUE function in Excel",
+  "description": "Get a list of distinct values with the UNIQUE function in Excel, count unique values, and sort them. Syntax and worked examples.",
+  "syntax": "=UNIQUE(array, [by_col], [exactly_once])",
+  "args": [
+    {
+      "name": "array",
+      "required": true,
+      "text": "The range to take distinct values from."
+    },
+    {
+      "name": "by_col",
+      "required": false,
+      "text": "FALSE (the default) compares rows; TRUE compares columns."
+    },
+    {
+      "name": "exactly_once",
+      "required": false,
+      "text": "TRUE returns only values that appear exactly once; FALSE (the default) returns each value once."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What UNIQUE does",
+      "text": "**UNIQUE** removes duplicates from a list and spills the distinct values down the sheet. Unlike Remove Duplicates, it is a formula, so the list updates when the data changes. It needs Microsoft 365 or Excel 2021 and later."
+    },
+    {
+      "heading": "Count the distinct values",
+      "text": "`=UNIQUE(B2:B7)` lists each genre once. Wrap it in **COUNTA** to count them: there are three genres among six books.",
+      "grid": [
+        ["Book", "Genre"],
+        ["A", "Fiction"],
+        ["B", "History"],
+        ["C", "Fiction"],
+        ["D", "Science"],
+        ["E", "History"],
+        ["F", "Fiction"],
+        ["Genres", null]
+      ],
+      "formula": "=COUNTA(UNIQUE(B2:B7))",
+      "result": 3
+    },
+    {
+      "heading": "Sorted unique list",
+      "text": "Combine it with **SORT** for a clean, alphabetical list: `=SORT(UNIQUE(B2:B7))`. This is a common way to build the source for a drop-down list."
+    },
+    {
+      "heading": "Common mistake: stray spaces",
+      "text": "`Fiction` and `Fiction ` (with a trailing space) count as different values. Clean the column first with **TRIM**, or use `=UNIQUE(TRIM(B2:B7))`."
+    }
+  ],
+  "lessonId": "unique-sort",
+  "related": ["filter", "trim", "countif"]
+}

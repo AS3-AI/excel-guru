@@ -218,8 +218,8 @@ export function authRedirect({
   const nextParam = new URLSearchParams(search).get("next");
 
   if (isProtected(pathname)) {
-    // Lesson links are what new visitors click, so they land on signup (which links to login).
-    if (!signedIn) return withNext(matches(pathname, ["/lesson"]) ? "/signup" : "/login", here);
+    // Signed-out lesson visits render a public preview (the page links to signup), so they pass.
+    if (!signedIn) return matches(pathname, ["/lesson"]) ? null : withNext("/login", here);
     if (!hasProfile) return withNext(ONBOARDING, here);
     return null;
   }

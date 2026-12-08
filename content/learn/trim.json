@@ -1,0 +1,46 @@
+{
+  "slug": "trim",
+  "fn": "TRIM",
+  "title": "How to use TRIM in Excel",
+  "description": "Remove extra spaces from text with TRIM in Excel, fix lookups that fail because of hidden spaces, and combine TRIM with PROPER.",
+  "syntax": "=TRIM(text)",
+  "args": [
+    {
+      "name": "text",
+      "required": true,
+      "text": "The text or cell to clean."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What TRIM does",
+      "text": "**TRIM** deletes spaces at the start and end of text, and squeezes runs of spaces between words down to one. Data copied from websites and other systems often carries spaces you cannot see, and they break lookups and counts."
+    },
+    {
+      "heading": "Clean a name",
+      "text": "The name in `A2` has spaces before, after and between the words. TRIM returns it with single spaces only.",
+      "grid": [
+        ["Raw", "Clean"],
+        ["  Asha   Rao ", null]
+      ],
+      "formula": "=TRIM(A2)",
+      "result": "Asha Rao"
+    },
+    {
+      "heading": "Check for hidden spaces with LEN",
+      "text": "**LEN** counts characters, spaces included. If `=LEN(A2)` is bigger than the word you can see, there are extra spaces. Compare it with `=LEN(TRIM(A2))`.",
+      "grid": [
+        ["Name", "Length"],
+        ["Meera ", null]
+      ],
+      "formula": "=LEN(A2)",
+      "result": 6
+    },
+    {
+      "heading": "Clean and capitalise in one step",
+      "text": "Nest TRIM inside **PROPER** to tidy spacing and capitals together: `=PROPER(TRIM(A2))` turns `  asha   RAO ` into `Asha Rao`. TRIM does not remove the non-breaking spaces some web pages use; replace those with `=SUBSTITUTE(A2,CHAR(160),\" \")` first."
+    }
+  ],
+  "lessonId": "trim-proper",
+  "related": ["left-right-mid", "textjoin", "concatenate"]
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { STATIC_METADATA } from "@/lib/seo";
+import { STATIC_METADATA, faqLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { MODULES } from "@/lib/modules";
 import { getOrder } from "@/lib/lessons";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -115,6 +116,7 @@ export const metadata: Metadata = {
     absolute: STATIC_METADATA.landing.title,
   },
   description: STATIC_METADATA.landing.description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: STATIC_METADATA.landing.title,
     description: STATIC_METADATA.landing.description,
@@ -203,6 +205,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
+      <JsonLd data={faqLd(FAQ)} />
       <main className={`landing ${landingClasses}`} id="main">
         <section
           className={`hero block-mint bg-mint

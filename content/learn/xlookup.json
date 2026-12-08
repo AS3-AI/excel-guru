@@ -67,7 +67,7 @@
     },
     {
       "heading": "Handle missing values cleanly",
-      "text": "When a lookup value does not exist, Excel normally returns a `#N/A` error. You can use XLOOKUPâ€™s fourth argument to show a friendly fallback message instead of wrapping your formula in `IFERROR`. In this example, searching for missing order `1099` returns `Not Found`.",
+      "text": "When a lookup value does not exist, Excel normally returns a `#N/A` error. You can use XLOOKUP’s fourth argument to show a friendly fallback message instead of wrapping your formula in `IFERROR`. In this example, searching for missing order `1099` returns `Not Found`.",
       "grid": [
         ["Order ID", "Customer", "Status"],
         [1001, "Amina", "Shipped"],
@@ -83,6 +83,6 @@
       "text": "Both `lookup_array` and `return_array` must have the exact same number of rows or columns. If you search four cells in `A2:A5` but supply five cells in `C2:C6` to return from, Excel cannot align the rows and displays a `#VALUE!` error. Always make sure your two ranges start and end on matching row numbers."
     }
   ],
-  "lessonId": "intro",
-  "related": ["vlookup", "index-match"]
+  "lessonId": "xlookup",
+  "related": ["vlookup", "index-match", "filter"]
 }

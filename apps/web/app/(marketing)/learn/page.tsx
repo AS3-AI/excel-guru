@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getArticles } from "@/lib/learn";
+import { STATIC_METADATA, breadcrumbLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Excel Function Guides",
-  description: "Clear guides to Excel functions, with examples and hands-on practice.",
+  title: STATIC_METADATA.learn.title,
+  description: STATIC_METADATA.learn.description,
+  alternates: { canonical: "/learn" },
   openGraph: {
-    title: "Excel Function Guides",
-    description: "Clear guides to Excel functions, with examples and hands-on practice.",
+    title: STATIC_METADATA.learn.title,
+    description: STATIC_METADATA.learn.description,
   },
 };
 
@@ -18,14 +21,21 @@ export default function LearnIndex() {
   return (
     <>
       <SiteHeader current="learn" />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Excel guides", path: "/learn" },
+        ])}
+      />
       <main className="doc !pb-[96px]" id="main">
         <p className="eyebrow">
           <span className="ref">fx</span>Function guides
         </p>
-        <h1>Excel function guides</h1>
+        <h1>Excel formulas and functions, explained</h1>
         <p className="lead">
-          Understand useful Excel functions with worked examples, then practise them in an
-          interactive lesson.
+          Each guide covers one Excel function: its syntax, every argument, worked examples and the
+          mistakes people make most. Then practise it in an interactive lesson, or try the{" "}
+          <Link href="/excel-exercises">Excel practice exercises</Link>.
         </p>
         <ul className="m-0 list-none border-t border-solid border-ink p-0">
           {articles.map((article) => (

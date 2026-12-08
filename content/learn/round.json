@@ -1,0 +1,51 @@
+{
+  "slug": "round",
+  "fn": "ROUND",
+  "title": "How to use ROUND in Excel",
+  "description": "Round numbers in Excel with ROUND, ROUNDUP and ROUNDDOWN: to decimals, whole numbers or tens. Syntax, examples and formatting vs rounding.",
+  "syntax": "=ROUND(number, num_digits)",
+  "args": [
+    {
+      "name": "number",
+      "required": true,
+      "text": "The number or formula to round."
+    },
+    {
+      "name": "num_digits",
+      "required": true,
+      "text": "How many decimal places to keep. 0 rounds to a whole number; negative values round to tens (-1), hundreds (-2) and so on."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What ROUND does",
+      "text": "**ROUND** rounds a number to the number of digits you choose, using the usual rule: 5 and above rounds up. Formatting a cell only changes how a number **looks**; ROUND changes the value itself, so totals built on it add up the way they appear."
+    },
+    {
+      "heading": "Round to two decimals",
+      "text": "Prices after a discount often end up with long decimals. ROUND keeps two.",
+      "grid": [
+        ["Price", "Discounted"],
+        [19.99, null]
+      ],
+      "formula": "=ROUND(A2*0.85,2)",
+      "result": 16.99
+    },
+    {
+      "heading": "Round to the nearest hundred",
+      "text": "A negative `num_digits` rounds to the left of the decimal point. -2 rounds to the nearest hundred.",
+      "grid": [
+        ["Budget", "Rounded"],
+        [12345, null]
+      ],
+      "formula": "=ROUND(A2,-2)",
+      "result": 12300
+    },
+    {
+      "heading": "ROUNDUP and ROUNDDOWN",
+      "text": "**ROUNDUP** always rounds away from zero and **ROUNDDOWN** always towards it, whatever the next digit is. `=ROUNDUP(2.01,0)` is 3, which is handy for things like the number of boxes needed. `=ROUNDDOWN(2.99,0)` is 2."
+    }
+  ],
+  "lessonId": "percent-rounding",
+  "related": ["sum", "average", "if"]
+}

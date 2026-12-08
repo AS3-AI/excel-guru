@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { HELP_SECTIONS } from "@/lib/help";
-import { STATIC_METADATA } from "@/lib/seo";
+import { STATIC_METADATA, faqLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: STATIC_METADATA.help.title,
   description: STATIC_METADATA.help.description,
+  alternates: { canonical: "/help" },
   openGraph: {
     title: STATIC_METADATA.help.title,
     description: STATIC_METADATA.help.description,
@@ -16,6 +18,7 @@ export default function HelpPage() {
   return (
     <>
       <SiteHeader current="help" />
+      <JsonLd data={faqLd(HELP_SECTIONS.flatMap((section) => section.items))} />
       <main className="doc help-page" id="main">
         <p className="eyebrow">
           <span className="ref">?</span>Help

@@ -166,11 +166,9 @@ describe("authRedirect", () => {
   );
 
   it.each(["/lesson/intro", "/lesson/sum-total"])(
-    "sends signed-out users from %s to signup with next",
+    "lets signed-out users see the %s preview; profile still required when signed in",
     (pathname) => {
-      expect(authRedirect({ ...anon, pathname })).toBe(
-        `/signup?next=${encodeURIComponent(pathname)}`,
-      );
+      expect(authRedirect({ ...anon, pathname })).toBeNull();
       expect(authRedirect({ ...noProfile, pathname })).toBe(
         `/onboarding?next=${encodeURIComponent(pathname)}`,
       );
@@ -304,7 +302,7 @@ describe("originFrom", () => {
         "https://excel-guru.vercel.app",
         true,
       ),
-    ).toBe("https://exceleazy.com");
+    ).toBe("https://www.exceleazy.com");
   });
 
   it("ignores malformed hosts and protocols", () => {
@@ -368,10 +366,10 @@ describe("inviteStatus", () => {
 describe("canonicalRedirect", () => {
   it("moves production vercel.app hosts to the custom domain, keeping path and query", () => {
     expect(canonicalRedirect("excel-guru.vercel.app", "/auth/callback?code=x", true)).toBe(
-      "https://exceleazy.com/auth/callback?code=x",
+      "https://www.exceleazy.com/auth/callback?code=x",
     );
     expect(canonicalRedirect("EXCEL-GURU.VERCEL.APP:443", "/", true)).toBe(
-      "https://exceleazy.com/",
+      "https://www.exceleazy.com/",
     );
   });
   it("leaves custom domains, previews and local dev alone", () => {
