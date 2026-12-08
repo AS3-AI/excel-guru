@@ -166,11 +166,9 @@ describe("authRedirect", () => {
   );
 
   it.each(["/lesson/intro", "/lesson/sum-total"])(
-    "sends signed-out users from %s to signup with next",
+    "lets signed-out users see the %s preview; profile still required when signed in",
     (pathname) => {
-      expect(authRedirect({ ...anon, pathname })).toBe(
-        `/signup?next=${encodeURIComponent(pathname)}`,
-      );
+      expect(authRedirect({ ...anon, pathname })).toBeNull();
       expect(authRedirect({ ...noProfile, pathname })).toBe(
         `/onboarding?next=${encodeURIComponent(pathname)}`,
       );

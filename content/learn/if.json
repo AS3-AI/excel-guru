@@ -55,6 +55,6 @@
       "text": "If you write `=IF(B2\u003e=50,Pass,Fail)` without quotes, Excel looks for named ranges called `Pass` and `Fail`. When it cannot find them, it returns a `#NAME?` error. Always put text outputs in double quotes, such as `\"Pass\"` and `\"Fail\"`. Cell references and numbers do not use quotes."
     }
   ],
-  "lessonId": "intro",
-  "related": ["sum"]
+  "lessonId": "if",
+  "related": ["iferror", "countif", "sumif"]
 }

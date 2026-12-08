@@ -6,6 +6,7 @@ import { STATIC_METADATA } from "@/lib/seo";
 export const metadata: Metadata = {
   title: STATIC_METADATA.terms.title,
   description: STATIC_METADATA.terms.description,
+  alternates: { canonical: "/terms" },
   openGraph: {
     title: STATIC_METADATA.terms.title,
     description: STATIC_METADATA.terms.description,

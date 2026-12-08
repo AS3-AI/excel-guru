@@ -33,7 +33,7 @@
     },
     {
       "heading": "A basic lookup example",
-      "text": "Here is a menu price list for a cafÃ©. The formula in cell `B6` uses `MATCH` to find Mocha in the drink list, then uses `INDEX` to return its price from the price column.",
+      "text": "Here is a menu price list for a café. The formula in cell `B6` uses `MATCH` to find Mocha in the drink list, then uses `INDEX` to return its price from the price column.",
       "grid": [
         ["Drink", "Price"],
         ["Latte", 4],
@@ -64,6 +64,6 @@
       "text": "A common mistake is using ranges that start or end on different rows. If your return range is `B2:B5` and your lookup range is `A1:A5`, `MATCH` counts from row 1 while `INDEX` counts from row 2. Every result will be shifted by one row. Always give both ranges the same starting row and length. In addition, always pass `0` as the third argument in `MATCH` to avoid unexpected approximate matches."
     }
   ],
-  "lessonId": "intro",
-  "related": ["sum"]
+  "lessonId": "index-match",
+  "related": ["xlookup", "vlookup", "iferror"]
 }

@@ -5,6 +5,8 @@ import { RichText } from "@/components/RichText";
 import { getArticle, getArticles } from "@/lib/learn";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Icon } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
+import { articleLd, breadcrumbLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getArticles().map(({ slug }) => ({ fn: slug }));
@@ -21,6 +23,7 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.description,
+    alternates: { canonical: `/learn/${article.slug}` },
     openGraph: { title: article.title, description: article.description, type: "article" },
   };
 }
@@ -56,6 +59,14 @@ export default async function LearnArticlePage({ params }: { params: Promise<{ f
   return (
     <>
       <SiteHeader current="learn" />
+      <JsonLd data={articleLd(article)} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Excel guides", path: "/learn" },
+          { name: article.fn, path: `/learn/${article.slug}` },
+        ])}
+      />
       <main className="pb-[96px]" id="main">
         <article className="doc [&_h1]:mb-s3 [&_li]:leading-[1.75] [&_p]:leading-[1.75] [&>h2]:mt-s7 [&>h2]:mb-s3 [&>h2]:text-ledger-lg">
           <nav className="crumbs" aria-label="Breadcrumb">

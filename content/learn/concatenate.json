@@ -1,0 +1,51 @@
+{
+  "slug": "concatenate",
+  "fn": "CONCATENATE",
+  "title": "How to combine text in Excel (CONCATENATE, CONCAT and &)",
+  "description": "Join text from several cells in Excel with CONCATENATE, CONCAT or the & operator, add spaces and separators, and combine text with numbers.",
+  "syntax": "=CONCATENATE(text1, [text2], ...)",
+  "args": [
+    {
+      "name": "text1",
+      "required": true,
+      "text": "The first piece of text, number or cell to join."
+    },
+    {
+      "name": "text2, ...",
+      "required": false,
+      "text": "More pieces, joined in order. Add `\" \"` wherever you want a space."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Three ways to join text",
+      "text": "**CONCATENATE** joins pieces of text into one. Newer versions of Excel add **CONCAT**, which also accepts whole ranges, and the `&` operator does the same job with less typing. All three give the same result for the examples below."
+    },
+    {
+      "heading": "Join a first and last name",
+      "text": "Put a space in quotes between the two cells, or the names run together.",
+      "grid": [
+        ["First", "Last", "Full name"],
+        ["Asha", "Rao", null]
+      ],
+      "formula": "=CONCATENATE(A2,\" \",B2)",
+      "result": "Asha Rao"
+    },
+    {
+      "heading": "The & operator",
+      "text": "`&` joins whatever is on either side. It is the shortest way to build labels and codes.",
+      "grid": [
+        ["City", "Code", "ID"],
+        ["Pune", 42, null]
+      ],
+      "formula": "=A2&\"-\"&B2",
+      "result": "Pune-42"
+    },
+    {
+      "heading": "Joining a whole list",
+      "text": "To join many cells with a separator, use **TEXTJOIN**: `=TEXTJOIN(\", \",TRUE,A2:A10)` puts a comma and space between each name and skips empty cells. To join a number with its formatting kept, wrap it in **TEXT**, as in `=\"Total: \"&TEXT(B2,\"#,##0\")`."
+    }
+  ],
+  "lessonId": "text-split-join",
+  "related": ["textjoin", "left-right-mid", "trim"]
+}

@@ -83,6 +83,6 @@
       "text": "A frequent mistake is omitting quotes around comparison operators, writing `=COUNTIF(B2:B6, \u003e=50)` instead of `=COUNTIF(B2:B6, \"\u003e=50\")`. Excel flags unquoted operators as syntax errors. If you need to combine an operator with a cell reference such as `C1`, join them using an ampersand: `\"\u003e=\"\u0026C1`."
     }
   ],
-  "lessonId": "intro",
-  "related": ["sumif", "sum", "if", "average"]
+  "lessonId": "countif",
+  "related": ["countifs", "sumif", "if"]
 }

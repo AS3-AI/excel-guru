@@ -1,0 +1,55 @@
+{
+  "slug": "iferror",
+  "fn": "IFERROR",
+  "title": "How to use IFERROR in Excel",
+  "description": "Use IFERROR in Excel to replace #N/A, #DIV/0! and other errors with a value or message you choose. Syntax, examples and when not to use it.",
+  "syntax": "=IFERROR(value, value_if_error)",
+  "args": [
+    {
+      "name": "value",
+      "required": true,
+      "text": "The formula to try, such as a division or a lookup."
+    },
+    {
+      "name": "value_if_error",
+      "required": true,
+      "text": "What to show instead if `value` returns any error: a number, text in quotes, or another formula."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What IFERROR does",
+      "text": "**IFERROR** runs a formula and checks the result. If the result is fine, you see it unchanged. If it is an error such as `#N/A`, `#DIV/0!` or `#VALUE!`, you see your fallback instead. It is the quickest way to stop one bad row from filling a report with error codes."
+    },
+    {
+      "heading": "Hide a divide-by-zero error",
+      "text": "Growth per visit divides sales by visits. A shop with zero visits would show `#DIV/0!`. Wrapping the division in IFERROR shows 0 instead.",
+      "grid": [
+        ["Shop", "Sales", "Visits", "Per visit"],
+        ["Pune", 900, 30, 30],
+        ["Goa", 0, 0, null]
+      ],
+      "formula": "=IFERROR(B3/C3,0)",
+      "result": 0
+    },
+    {
+      "heading": "Show a message when a lookup finds nothing",
+      "text": "A lookup returns `#N/A` when the value is missing. Here the price list has no Kiwi, so the formula shows a readable message instead of an error.",
+      "grid": [
+        ["Fruit", "Price"],
+        ["Apple", 120],
+        ["Mango", 90],
+        ["Banana", 40],
+        ["Kiwi", null]
+      ],
+      "formula": "=IFERROR(VLOOKUP(A5,A2:B4,2,FALSE),\"Not found\")",
+      "result": "Not found"
+    },
+    {
+      "heading": "Common mistake: hiding errors you need to see",
+      "text": "IFERROR catches **every** error, including typos such as a misspelt function name (`#NAME?`). Add it only after the formula works. If you only want to catch missing lookups, **IFNA** is safer because it lets other errors through. With **XLOOKUP**, use its own `if_not_found` argument instead."
+    }
+  ],
+  "lessonId": "formula-errors",
+  "related": ["vlookup", "xlookup", "if"]
+}

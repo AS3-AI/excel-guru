@@ -4,12 +4,25 @@ export const SITE_NAME = "Excel Eazy";
 /** Production custom domain: www is the primary domain in Vercel (the bare domain redirects to it). */
 export const SITE_ORIGIN = "https://www.exceleazy.com";
 export const DEFAULT_TAGLINE = "Learn Excel by typing real formulas";
+/** One-sentence answer to "what is Excel Eazy?" — reused by JSON-LD and llms.txt so search engines and LLMs see the same claim. */
+export const SITE_SUMMARY =
+  "Excel Eazy is an interactive online Excel course: you learn Excel by typing real formulas into a spreadsheet in your browser and get instant feedback on every answer, from SUM and IF to VLOOKUP, XLOOKUP, pivot tables and dynamic arrays.";
 
 export const STATIC_METADATA = {
   landing: {
-    title: `${SITE_NAME} — ${DEFAULT_TAGLINE}`,
+    title: `Learn Excel Online: Interactive Course & Practice Exercises | ${SITE_NAME}`,
     description:
-      "Interactive spreadsheet lessons in your browser with instant grading and AI explanations. Master 80+ Excel lessons from SUM to dynamic arrays.",
+      "Learn Excel online by typing real formulas. 80+ interactive lessons and practice exercises with instant feedback, from SUM to VLOOKUP and pivot tables. Start free.",
+  },
+  course: {
+    title: "Excel Course for Beginners to Advanced: Full Syllabus",
+    description:
+      "A complete online Excel course, beginner to advanced: formulas, IF, XLOOKUP, VLOOKUP, pivot tables, dynamic arrays and Power Query, practised in a live spreadsheet.",
+  },
+  exercises: {
+    title: "Excel Practice Exercises with Instant Answers",
+    description:
+      "Free Excel practice exercises you solve in your browser. Type the formula, get it checked instantly. SUM, IF, COUNTIF, VLOOKUP, XLOOKUP, pivot tables and more.",
   },
   pricing: {
     title: "Pricing & Plans",
@@ -49,8 +62,9 @@ export const STATIC_METADATA = {
     description: "Practice spreadsheet formulas freely in the Excel Eazy sandbox.",
   },
   learn: {
-    title: "Excel Function Guides",
-    description: "Clear guides to Excel functions, with examples and hands-on practice.",
+    title: "Excel Formulas & Functions: Guides with Examples",
+    description:
+      "Step-by-step guides to the most used Excel functions — VLOOKUP, XLOOKUP, IF, SUMIF, COUNTIF, INDEX MATCH and more — with worked examples and practice.",
   },
 } as const;
 
@@ -146,16 +160,16 @@ export function moduleMetadata(
 export type BuildSitemapInput = {
   baseUrl: string;
   learnSlugs?: readonly string[];
+  /** Lesson ids: signed-out visitors get a public preview at /lesson/<id>. */
+  lessonIds?: readonly string[];
   articles?: readonly { slug: string }[];
   order?: readonly string[];
-  modules?: readonly { slug: string }[];
   now?: Date;
 };
 
 export function buildSitemap(input: BuildSitemapInput): MetadataRoute.Sitemap {
   const lastModified = input.now ?? new Date();
   const learnSlugs = input.learnSlugs ?? input.articles?.map((a) => a.slug) ?? [];
-  const moduleSlugs = input.modules?.map((m) => m.slug) ?? [];
 
   const entries: MetadataRoute.Sitemap = [
     {
@@ -163,6 +177,18 @@ export function buildSitemap(input: BuildSitemapInput): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: siteUrl("/modules", input.baseUrl),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: siteUrl("/excel-exercises", input.baseUrl),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: siteUrl("/pricing", input.baseUrl),
@@ -178,18 +204,18 @@ export function buildSitemap(input: BuildSitemapInput): MetadataRoute.Sitemap {
     },
   ];
 
-  for (const slug of learnSlugs) {
+  for (const id of input.lessonIds ?? []) {
     entries.push({
-      url: siteUrl(`/learn/${slug}`, input.baseUrl),
+      url: siteUrl(`/lesson/${id}`, input.baseUrl),
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.6,
     });
   }
 
-  for (const slug of moduleSlugs) {
+  for (const slug of learnSlugs) {
     entries.push({
-      url: siteUrl(`/modules/${slug}`, input.baseUrl),
+      url: siteUrl(`/learn/${slug}`, input.baseUrl),
       lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
@@ -225,8 +251,149 @@ export function buildRobots(input: { baseUrl: string }): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/onboarding", "/sandbox"],
+      disallow: ["/api/", "/auth/", "/onboarding", "/sandbox", "/profile", "/review"],
     },
     sitemap: siteUrl("/sitemap.xml", input.baseUrl),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Structured data (schema.org JSON-LD). Pure builders; pages render them with <JsonLd>.
+
+type Crumb = { name: string; path: string };
+
+export function organizationLd(baseUrl?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": siteUrl("/#org", baseUrl),
+        name: SITE_NAME,
+        url: siteUrl("/", baseUrl),
+        logo: siteUrl("/icon.svg", baseUrl),
+        description: SITE_SUMMARY,
+      },
+      {
+        "@type": "WebSite",
+        "@id": siteUrl("/#website", baseUrl),
+        name: SITE_NAME,
+        url: siteUrl("/", baseUrl),
+        publisher: { "@id": siteUrl("/#org", baseUrl) },
+        inLanguage: "en",
+      },
+    ],
+  };
+}
+
+export function breadcrumbLd(crumbs: readonly Crumb[], baseUrl?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: siteUrl(c.path, baseUrl),
+    })),
+  };
+}
+
+export function faqLd(items: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+export type CourseLevel = { title: string; topics: readonly { title: string }[] };
+
+/** Course rich result: needs name, description and provider; the syllabus becomes `syllabusSections`. */
+export function courseLd(levels: readonly CourseLevel[], baseUrl?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "@id": siteUrl("/modules#course", baseUrl),
+    name: "Excel Course: Beginner to Advanced",
+    description: STATIC_METADATA.course.description,
+    url: siteUrl("/modules", baseUrl),
+    inLanguage: "en",
+    educationalLevel: "Beginner to Advanced",
+    teaches: levels.map((l) => l.title),
+    provider: { "@type": "Organization", name: SITE_NAME, sameAs: siteUrl("/", baseUrl) },
+    syllabusSections: levels.map((l) => ({
+      "@type": "Syllabus",
+      name: l.title,
+      description: l.topics.map((t) => t.title).join("; "),
+    })),
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      courseWorkload: "PT10H",
+    },
+    offers: { "@type": "Offer", category: "Partially Free", url: siteUrl("/pricing", baseUrl) },
+  };
+}
+
+export function articleLd(
+  article: { slug: string; title: string; description: string; fn: string },
+  baseUrl?: string,
+) {
+  const url = siteUrl(`/learn/${article.slug}`, baseUrl);
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: article.title,
+    description: article.description,
+    url,
+    mainEntityOfPage: url,
+    about: `Excel ${article.fn} function`,
+    proficiencyLevel: "Beginner",
+    inLanguage: "en",
+    author: { "@type": "Organization", name: SITE_NAME, url: siteUrl("/", baseUrl) },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl("/", baseUrl) },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// llms.txt (https://llmstxt.org): a plain-markdown map of the site for LLM crawlers.
+
+export function buildLlmsTxt(input: {
+  baseUrl?: string;
+  articles: readonly { slug: string; title: string; description: string }[];
+  levels: readonly CourseLevel[];
+}): string {
+  const u = (path: string) => siteUrl(path, input.baseUrl);
+  const lines = [
+    `# ${SITE_NAME}`,
+    "",
+    `> ${SITE_SUMMARY}`,
+    "",
+    "Use it to learn Excel online, take a structured Excel course, or practise Excel exercises with instant answers. Lessons run in the browser (no Excel install needed), work on desktop and phone, and the first lessons are free. The formulas taught work the same in Google Sheets for almost every lesson.",
+    "",
+    "## Start here",
+    `- [Excel Eazy home](${u("/")}): learn Excel by typing real formulas, with instant feedback`,
+    `- [Excel course syllabus](${u("/modules")}): ${STATIC_METADATA.course.description}`,
+    `- [Excel practice exercises](${u("/excel-exercises")}): ${STATIC_METADATA.exercises.description}`,
+    `- [Pricing](${u("/pricing")}): free lessons, then monthly or annual plans`,
+    "",
+    "## Course outline",
+    ...input.levels.map((l) => `- ${l.title}: ${l.topics.map((t) => t.title).join("; ")}`),
+    "",
+    "## Excel function guides",
+    `- [All guides](${u("/learn")}): ${STATIC_METADATA.learn.description}`,
+    ...input.articles.map((a) => `- [${a.title}](${u(`/learn/${a.slug}`)}): ${a.description}`),
+    "",
+    "## Optional",
+    `- [Help & FAQ](${u("/help")}): ${STATIC_METADATA.help.description}`,
+    `- [Privacy](${u("/privacy")})`,
+    `- [Terms](${u("/terms")})`,
+    "",
+  ];
+  return lines.join("\n");
 }

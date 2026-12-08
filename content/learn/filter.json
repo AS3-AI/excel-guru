@@ -1,0 +1,55 @@
+{
+  "slug": "filter",
+  "fn": "FILTER",
+  "title": "How to use the FILTER function in Excel",
+  "description": "Use the FILTER function in Excel to return every row that matches a condition, with AND/OR conditions, empty results, and examples.",
+  "syntax": "=FILTER(array, include, [if_empty])",
+  "args": [
+    {
+      "name": "array",
+      "required": true,
+      "text": "The rows and columns you want back, such as `A2:C10`."
+    },
+    {
+      "name": "include",
+      "required": true,
+      "text": "A TRUE/FALSE test with one result per row, such as `B2:B10=\"Delhi\"`."
+    },
+    {
+      "name": "if_empty",
+      "required": false,
+      "text": "What to show when no row matches. Without it, an empty result is the `#CALC!` error."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What FILTER does",
+      "text": "**FILTER** returns every row that passes a test, and the results **spill** into the cells below and to the right. Unlike the Filter button, the list is a live formula: change the data and the result updates. It needs Microsoft 365 or Excel 2021 and later."
+    },
+    {
+      "heading": "Return the matching rows",
+      "text": "`=FILTER(A2:B7,A2:A7=\"North\")` lists every North row. Because the result spills, you can also feed it to another function. Here SUM adds the North sales returned by FILTER: 120 + 200 + 60.",
+      "grid": [
+        ["Region", "Sales"],
+        ["North", 120],
+        ["South", 80],
+        ["North", 200],
+        ["East", 90],
+        ["North", 60],
+        ["Total", null]
+      ],
+      "formula": "=SUM(FILTER(B2:B6,A2:A6=\"North\"))",
+      "result": 380
+    },
+    {
+      "heading": "Several conditions",
+      "text": "Multiply tests for **AND**: `(B2:B7=\"Delhi\")*(C2:C7>=300)` keeps rows that pass both. Add tests for **OR**: `(B2:B7=\"Delhi\")+(B2:B7=\"Pune\")`. Wrap the result in **SORT** to order it: `=SORT(FILTER(A2:C7,C2:C7>=300),3,-1)`."
+    },
+    {
+      "heading": "Common mistake: #SPILL!",
+      "text": "FILTER needs empty cells to spill into. If anything is in the way, you get `#SPILL!`. Clear the cells below the formula, or move it somewhere with room."
+    }
+  ],
+  "lessonId": "filter-function",
+  "related": ["unique", "xlookup", "sumifs"]
+}

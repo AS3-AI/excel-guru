@@ -3,7 +3,7 @@
   "fn": "SUM",
   "title": "How to use SUM in Excel",
   "description": "Learn how Excel SUM adds values across cells and ranges, with a simple worked example and a link to hands-on practice.",
-  "syntax": "=SUM(number1, [number2], â€¦)",
+  "syntax": "=SUM(number1, [number2], …)",
   "args": [
     {
       "name": "number1",
@@ -39,6 +39,6 @@
       "text": "Use commas to pass more than one range: `=SUM(B2:B6,D2:D6)`. This is useful when the values you want are in separate columns."
     }
   ],
-  "lessonId": "intro",
-  "related": []
+  "lessonId": "sum-total",
+  "related": ["sumif", "sumifs", "average"]
 }

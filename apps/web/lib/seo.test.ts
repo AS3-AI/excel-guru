@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   STATIC_METADATA,
+  articleLd,
+  breadcrumbLd,
+  buildLlmsTxt,
+  courseLd,
+  faqLd,
+  organizationLd,
   buildMetadata,
   buildRobots,
   buildSitemap,
@@ -123,30 +129,30 @@ describe("moduleMetadata", () => {
 });
 
 describe("buildSitemap", () => {
-  it("includes only public pages (landing, pricing, learn, learn/<slug>, modules/<slug>, help, privacy, terms)", () => {
+  it("includes only public, indexable pages", () => {
     const sitemap = buildSitemap({
       baseUrl: "https://excelguru.dev",
       learnSlugs: ["sum", "count"],
-      modules: [{ slug: "sum" }, { slug: "count" }],
+      lessonIds: ["intro"],
       now: new Date("2026-11-16T00:00:00Z"),
     });
 
     const urls = sitemap.map((item) => item.url);
     expect(urls).toEqual([
       "https://excelguru.dev/",
+      "https://excelguru.dev/modules",
+      "https://excelguru.dev/excel-exercises",
       "https://excelguru.dev/pricing",
       "https://excelguru.dev/learn",
+      "https://excelguru.dev/lesson/intro",
       "https://excelguru.dev/learn/sum",
       "https://excelguru.dev/learn/count",
-      "https://excelguru.dev/modules/sum",
-      "https://excelguru.dev/modules/count",
       "https://excelguru.dev/help",
       "https://excelguru.dev/privacy",
       "https://excelguru.dev/terms",
     ]);
 
-    // Lessons are behind sign-in and should NOT be in the sitemap
-    expect(urls).not.toContain("https://excelguru.dev/lesson/intro");
+    // Only the lesson ids passed in (public previews) are listed
     expect(urls).not.toContain("https://excelguru.dev/lesson/sum-1");
 
     // Private and unindexed routes should NOT be in sitemap
@@ -173,7 +179,7 @@ describe("buildRobots", () => {
     expect(robots.rules).toEqual({
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/onboarding", "/sandbox"],
+      disallow: ["/api/", "/auth/", "/onboarding", "/sandbox", "/profile", "/review"],
     });
     expect(robots.sitemap).toBe("https://excelguru.dev/sitemap.xml");
   });
@@ -205,5 +211,75 @@ describe("STATIC_METADATA", () => {
 
   it("does not claim Stripe in privacy description", () => {
     expect(STATIC_METADATA.privacy.description.toLowerCase()).not.toContain("stripe");
+  });
+});
+
+describe("structured data", () => {
+  it("builds breadcrumbs with absolute URLs in order", () => {
+    const ld = breadcrumbLd(
+      [
+        { name: "Home", path: "/" },
+        { name: "Guides", path: "/learn" },
+      ],
+      "https://excelguru.dev",
+    );
+    expect(ld.itemListElement).toEqual([
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://excelguru.dev/" },
+      { "@type": "ListItem", position: 2, name: "Guides", item: "https://excelguru.dev/learn" },
+    ]);
+  });
+
+  it("builds an FAQPage from question/answer pairs", () => {
+    const ld = faqLd([{ q: "Free?", a: "Yes." }]);
+    expect(ld["@type"]).toBe("FAQPage");
+    expect(ld.mainEntity[0]).toEqual({
+      "@type": "Question",
+      name: "Free?",
+      acceptedAnswer: { "@type": "Answer", text: "Yes." },
+    });
+  });
+
+  it("builds a Course with a provider and one syllabus section per level", () => {
+    const ld = courseLd(
+      [{ title: "Lookups", topics: [{ title: "XLOOKUP" }, { title: "VLOOKUP" }] }],
+      "https://excelguru.dev",
+    );
+    expect(ld["@type"]).toBe("Course");
+    expect(ld.provider.name).toBe("Excel Eazy");
+    expect(ld.url).toBe("https://excelguru.dev/modules");
+    expect(ld.syllabusSections).toEqual([
+      { "@type": "Syllabus", name: "Lookups", description: "XLOOKUP; VLOOKUP" },
+    ]);
+  });
+
+  it("builds a TechArticle for a guide", () => {
+    const ld = articleLd(
+      { slug: "sum", title: "SUM", description: "d", fn: "SUM" },
+      "https://excelguru.dev",
+    );
+    expect(ld.url).toBe("https://excelguru.dev/learn/sum");
+    expect(ld.headline).toBe("SUM");
+  });
+
+  it("names the org and website once each", () => {
+    const types = organizationLd("https://excelguru.dev")["@graph"].map((n) => n["@type"]);
+    expect(types).toEqual(["Organization", "WebSite"]);
+  });
+});
+
+describe("buildLlmsTxt", () => {
+  it("follows the llms.txt shape: H1, summary quote, then linked sections", () => {
+    const txt = buildLlmsTxt({
+      baseUrl: "https://excelguru.dev",
+      articles: [{ slug: "sum", title: "How to use SUM", description: "Add numbers." }],
+      levels: [{ title: "Start here", topics: [{ title: "Your first total" }] }],
+    });
+    const lines = txt.split("\n");
+    expect(lines[0]).toBe("# Excel Eazy");
+    expect(lines[2]?.startsWith("> ")).toBe(true);
+    expect(txt).toContain("- [How to use SUM](https://excelguru.dev/learn/sum): Add numbers.");
+    expect(txt).toContain("- Start here: Your first total");
+    expect(txt).toContain("https://excelguru.dev/excel-exercises");
+    expect(txt).toContain("## Optional");
   });
 });

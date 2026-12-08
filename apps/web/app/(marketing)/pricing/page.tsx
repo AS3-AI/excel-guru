@@ -7,6 +7,7 @@ import { PricingClient } from "./pricing-client";
 export const metadata: Metadata = {
   title: STATIC_METADATA.pricing.title,
   description: STATIC_METADATA.pricing.description,
+  alternates: { canonical: "/pricing" },
   openGraph: {
     title: STATIC_METADATA.pricing.title,
     description: STATIC_METADATA.pricing.description,
