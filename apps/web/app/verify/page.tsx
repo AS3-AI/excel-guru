@@ -8,9 +8,9 @@ import { getOrder } from "@/lib/lessons";
 import { escapeIlikePrefix } from "@/lib/verify";
 
 export const metadata: Metadata = {
-  title: "Verify Certificate — Excel Guru",
+  title: "Verify Certificate — Excel Eazy",
   description:
-    "Verify an authentic Excel Guru Formula Mastery certificate by credential ID or recipient name.",
+    "Verify an authentic Excel Eazy Formula Mastery certificate by credential ID or recipient name.",
 };
 
 type CertRow = {
@@ -72,7 +72,7 @@ export default async function VerifyPage({
         </p>
         <h1 style={{ marginBottom: "var(--s3)" }}>Verify a Certificate</h1>
         <p style={{ color: "var(--muted)", marginBottom: "var(--s5)" }}>
-          Confirm an Excel Guru graduate&apos;s credential ID or search by name. Every verified
+          Confirm an Excel Eazy graduate&apos;s credential ID or search by name. Every verified
           learner has completed all {totalLessons} interactive spreadsheet lessons.
         </p>
 
@@ -198,7 +198,7 @@ export default async function VerifyPage({
                   </div>
                   <h2 style={{ margin: "0 0 4px", fontSize: "var(--fs-lg)" }}>{cert.name}</h2>
                   <p style={{ margin: 0, fontSize: "var(--fs-sm)", color: "var(--text)" }}>
-                    Completed all {totalLessons} interactive Excel Guru lessons · Issued{" "}
+                    Completed all {totalLessons} interactive Excel Eazy lessons · Issued{" "}
                     {new Date(cert.issued_at).toLocaleDateString("en-US", {
                       year: "numeric",
                       month: "short",

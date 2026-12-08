@@ -8,7 +8,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Sandbox",
-  description: "Practice spreadsheet formulas freely in the Excel Guru sandbox.",
+  description: "Practice spreadsheet formulas freely in the Excel Eazy sandbox.",
   robots: { index: false },
 };
 

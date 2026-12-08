@@ -10,7 +10,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Review Formulas — Excel Guru",
+  title: "Review Formulas — Excel Eazy",
   description: "Replay completed Excel lessons and tighten your first-try accuracy.",
   robots: { index: false },
 };

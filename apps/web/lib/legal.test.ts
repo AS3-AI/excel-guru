@@ -67,7 +67,7 @@ describe("PRIVACY_SECTIONS", () => {
   it("does not contain invented support emails", () => {
     for (const section of PRIVACY_SECTIONS) {
       expect(section.body).not.toContain("support@excelguru.dev");
-      expect(section.body).not.toContain("support@excelguru.in");
+      expect(section.body).not.toContain("support@exceleazy.com");
     }
   });
 
@@ -148,7 +148,7 @@ describe("TERMS_SECTIONS", () => {
   it("does not contain invented support emails", () => {
     for (const section of TERMS_SECTIONS) {
       expect(section.body).not.toContain("support@excelguru.dev");
-      expect(section.body).not.toContain("support@excelguru.in");
+      expect(section.body).not.toContain("support@exceleazy.com");
     }
   });
 

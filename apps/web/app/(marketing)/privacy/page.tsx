@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         </p>
         <h1>Privacy Policy</h1>
         <p className="lead">
-          Last updated: November 2026. This policy describes how Excel Guru handles your personal
+          Last updated: November 2026. This policy describes how Excel Eazy handles your personal
           data, including user authentication and learning progress (Supabase), Google sign-in,
           payment processing (Razorpay), AI explanations (Google Gemini), Vercel hosting logs, and
           session cookies.

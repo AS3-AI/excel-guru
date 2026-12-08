@@ -117,10 +117,8 @@ export function decideLessonAccess(input: {
   premium?: boolean;
   groupPremium?: boolean;
 }): AccessDecision {
-  if (!input.userId)
-    return input.lessonId === "intro"
-      ? { allowed: true, reason: "ok" }
-      : { allowed: false, reason: "signup" };
+  // Every lesson, Intro included, needs an account.
+  if (!input.userId) return { allowed: false, reason: "signup" };
   const completed = new Set(input.completedLessonIds.filter(Boolean));
   const used = new Set([...completed, ...(input.openedLessonIds ?? []).filter(Boolean)]);
   if (used.has(input.lessonId)) return { allowed: true, reason: "ok" };

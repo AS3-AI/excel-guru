@@ -23,7 +23,7 @@ export default function TermsPage() {
         <h1>Terms of Service</h1>
         <p className="lead">
           Last updated: November 2026. Please read these Terms of Service carefully before using
-          Excel Guru. These terms govern your access to our interactive spreadsheet lessons, paid
+          Excel Eazy. These terms govern your access to our interactive spreadsheet lessons, paid
           subscriptions, and platform services.
         </p>
         {TERMS_SECTIONS.map((section) => (

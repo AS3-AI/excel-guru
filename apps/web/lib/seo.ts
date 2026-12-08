@@ -1,6 +1,8 @@
 import type { Metadata, MetadataRoute } from "next";
 
-export const SITE_NAME = "Excel Guru";
+export const SITE_NAME = "Excel Eazy";
+/** Production custom domain. */
+export const SITE_ORIGIN = "https://exceleazy.com";
 export const DEFAULT_TAGLINE = "Learn Excel by typing real formulas";
 
 export const STATIC_METADATA = {
@@ -21,30 +23,30 @@ export const STATIC_METADATA = {
   privacy: {
     title: "Privacy Policy",
     description:
-      "Learn how Excel Guru handles and protects your data, including Supabase authentication, Razorpay payments, Gemini AI, and cookies.",
+      "Learn how Excel Eazy handles and protects your data, including Supabase authentication, Razorpay payments, Gemini AI, and cookies.",
   },
   terms: {
     title: "Terms of Service",
     description:
-      "Terms and conditions for using Excel Guru interactive spreadsheet lessons, subscriptions, and AI explanations.",
+      "Terms and conditions for using Excel Eazy interactive spreadsheet lessons, subscriptions, and AI explanations.",
   },
   login: {
     title: "Log in",
     description:
-      "Log in to your Excel Guru account to continue your interactive spreadsheet lessons.",
+      "Log in to your Excel Eazy account to continue your interactive spreadsheet lessons.",
   },
   signup: {
     title: "Sign up",
     description:
-      "Create your free Excel Guru account to track your progress and learn Excel with real formulas.",
+      "Create your free Excel Eazy account to track your progress and learn Excel with real formulas.",
   },
   onboarding: {
     title: "Finish your profile",
-    description: "Complete your Excel Guru learner profile.",
+    description: "Complete your Excel Eazy learner profile.",
   },
   sandbox: {
     title: "Sandbox",
-    description: "Practice spreadsheet formulas freely in the Excel Guru sandbox.",
+    description: "Practice spreadsheet formulas freely in the Excel Eazy sandbox.",
   },
   learn: {
     title: "Excel Function Guides",
@@ -53,7 +55,7 @@ export const STATIC_METADATA = {
 } as const;
 
 export function siteUrl(path = "", customBase?: string): string {
-  const rawBase = customBase ?? (process.env.NEXT_PUBLIC_BASE_URL || "https://excelguru.in");
+  const rawBase = customBase ?? (process.env.NEXT_PUBLIC_BASE_URL || SITE_ORIGIN);
   const base = rawBase.replace(/\/+$/, "");
   if (!path) return base;
   const cleanPath = path.startsWith("/") ? path : `/${path}`;

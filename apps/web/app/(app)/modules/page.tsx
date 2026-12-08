@@ -9,7 +9,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Curriculum & All Lessons — Excel Guru",
+  title: "Curriculum & All Lessons — Excel Eazy",
   description:
     "Browse all interactive Excel lessons from basics and everyday essentials to lookups, dynamic arrays, and AI.",
 };
@@ -152,14 +152,17 @@ export default async function ModulesIndexPage() {
 
                     const completion = completedMap.get(lesson.id);
                     const isDone = !!completion;
-                    const allowed = decideLessonAccess({
-                      lessonId: lesson.id,
-                      userId: user?.id ?? null,
-                      completedLessonIds: access?.completedLessonIds ?? [],
-                      openedLessonIds: access?.openedLessonIds ?? [],
-                      premium: access?.premium,
-                      groupPremium: access?.groupPremium,
-                    }).allowed;
+                    // Signed out: show what a new free account gets (Intro open, the rest locked).
+                    const allowed = !user
+                      ? lesson.id === "intro"
+                      : decideLessonAccess({
+                          lessonId: lesson.id,
+                          userId: user.id,
+                          completedLessonIds: access?.completedLessonIds ?? [],
+                          openedLessonIds: access?.openedLessonIds ?? [],
+                          premium: access?.premium,
+                          groupPremium: access?.groupPremium,
+                        }).allowed;
 
                     return (
                       <li key={lesson.id}>

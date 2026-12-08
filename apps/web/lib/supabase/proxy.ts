@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import {
   authRedirect,
+  canonicalRedirect,
   hasSupabaseAuthCookie,
   needsProfileCheck,
   needsProxySession,
@@ -15,6 +16,9 @@ import { supabasePublicEnv } from "./env";
  */
 export async function updateSession(request: NextRequest): Promise<NextResponse> {
   const { pathname, search } = request.nextUrl;
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const canonical = canonicalRedirect(host, `${pathname}${search}`);
+  if (canonical) return NextResponse.redirect(canonical, 308);
   if (request.nextUrl.searchParams.has("code") && !pathname.startsWith("/auth")) {
     return NextResponse.redirect(new URL(`/auth/callback${search}`, request.url));
   }

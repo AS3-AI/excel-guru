@@ -411,10 +411,10 @@ describe("explanation cache database helpers", () => {
 });
 
 describe("lesson access parity", () => {
-  it("allows signed-out learners into Intro", () =>
+  it("blocks signed-out learners from Intro", () =>
     expect(
       decideLessonAccess({ lessonId: "intro", userId: null, completedLessonIds: [] }).allowed,
-    ).toBe(true));
+    ).toBe(false));
   it("blocks signed-out learners from other lessons", () =>
     expect(
       decideLessonAccess({ lessonId: "sum-1", userId: null, completedLessonIds: [] }).reason,

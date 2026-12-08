@@ -337,7 +337,7 @@ export function ProfileClient({
       // Trigger direct SVG file download
       const link = document.createElement("a");
       link.href = "/api/certificate?download=1";
-      link.download = `excel-guru-certificate-${data.certificate.credentialId}.svg`;
+      link.download = `excel-eazy-certificate-${data.certificate.credentialId}.svg`;
       document.body.appendChild(link);
       link.click();
       link.remove();

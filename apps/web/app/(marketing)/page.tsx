@@ -180,7 +180,7 @@ const FAQ = [
   },
   {
     q: "Is any of it free?",
-    a: "Yes. Try the intro lesson with no sign-up, then create a free account for one more lesson.",
+    a: "Yes. Create a free account and you get two lessons, the intro included.",
   },
   {
     q: "Does it work for Google Sheets too?",
@@ -560,7 +560,7 @@ export default function Home() {
                 fill="var(--highlight)"
               />
               <p className="section-lead text-text max-w-[34rem] m-[0_0_var(--s6)] text-[1.05rem]">
-                The intro lesson is free with no sign-up. Everything else is one plan, billed your
+                Two lessons are free with a free account. Everything else is one plan, billed your
                 way.
               </p>
             </div>

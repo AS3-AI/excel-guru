@@ -55,7 +55,7 @@ export const HELP_SECTIONS: HelpCategory[] = [
       },
       {
         q: "What is your refund policy?",
-        a: "Cancel any time · full refund if unhappy. If you are not satisfied with Excel Guru for any reason, email us at [CONTACT EMAIL] for a full refund.",
+        a: "Cancel any time · full refund if unhappy. If you are not satisfied with Excel Eazy for any reason, email us at [CONTACT EMAIL] for a full refund.",
         tags: ["refund", "guarantee", "cancel"],
       },
     ],
@@ -66,7 +66,7 @@ export const HELP_SECTIONS: HelpCategory[] = [
     items: [
       {
         q: "How is my lesson progress saved?",
-        a: "When you are logged in, completed lessons, step attempts, accuracy scores, and streaks sync securely to your account. If you start lessons while signed out, your progress is kept in your browser and automatically merges when you sign in.",
+        a: "When you are logged in, completed lessons, step attempts, accuracy scores, and streaks sync securely to your account.",
         tags: ["progress", "sync", "save"],
       },
       {

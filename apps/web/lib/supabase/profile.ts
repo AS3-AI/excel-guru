@@ -1,16 +1,25 @@
 import "server-only";
 import type { User } from "@supabase/supabase-js";
-import { firstNameFromMetadata, normalizeUsername, UNIQUE_VIOLATION, validateProfile, isValidInvite } from "@/lib/auth";
+import {
+  firstNameFromMetadata,
+  normalizeUsername,
+  UNIQUE_VIOLATION,
+  validateProfile,
+  isValidInvite,
+} from "@/lib/auth";
 import { createAdminClient } from "./admin";
 
 export type CreateProfileResult =
-  | { ok: true }
-  | { ok: false; reason: "username_taken" | "unavailable" | "error" };
+  { ok: true } | { ok: false; reason: "username_taken" | "unavailable" | "error" };
 
-/** Inserts the profiles row with the service key (RLS allows no client writes). */
+/**
+ * Inserts the profiles row with the service key (RLS allows no client writes).
+ * `invited` (full access, no paywall) must only be true after the caller checked the code.
+ */
 export async function createProfile(
   user: Pick<User, "id" | "email">,
   input: { firstName: string; username: string },
+  invited: boolean,
 ): Promise<CreateProfileResult> {
   const admin = createAdminClient();
   if (!admin) return { ok: false, reason: "unavailable" };
@@ -19,7 +28,7 @@ export async function createProfile(
     email: user.email?.toLowerCase() ?? null,
     first_name: input.firstName,
     username: input.username,
-    invited: true, // every caller has already checked the invite code
+    invited,
   });
   if (!error) return { ok: true };
   if (error.code === UNIQUE_VIOLATION) {
@@ -34,14 +43,22 @@ export async function createProfile(
 export async function hasProfile(userId: string): Promise<boolean> {
   const admin = createAdminClient();
   if (!admin) return false;
-  const { data } = await admin.from("profiles").select("user_id").eq("user_id", userId).maybeSingle();
+  const { data } = await admin
+    .from("profiles")
+    .select("user_id")
+    .eq("user_id", userId)
+    .maybeSingle();
   return data !== null;
 }
 
 export async function isUsernameTaken(username: string): Promise<boolean> {
   const admin = createAdminClient();
   if (!admin) return false;
-  const { data } = await admin.from("profiles").select("user_id").eq("username", username).maybeSingle();
+  const { data } = await admin
+    .from("profiles")
+    .select("user_id")
+    .eq("username", username)
+    .maybeSingle();
   return data !== null;
 }
 
@@ -53,13 +70,11 @@ export async function isUsernameTaken(username: string): Promise<boolean> {
 export async function ensureProfile(user: User): Promise<boolean> {
   if (await hasProfile(user.id)) return true;
   const meta = user.user_metadata ?? {};
-  // Only auto-create for users who signed up with a valid invite; others go through onboarding.
-  if (!isValidInvite(meta.invite)) return false;
   const parsed = validateProfile({
     firstName: firstNameFromMetadata(meta),
     username: typeof meta.username === "string" ? normalizeUsername(meta.username) : "",
   });
   if (!parsed.ok) return false;
-  const res = await createProfile(user, parsed.value);
+  const res = await createProfile(user, parsed.value, isValidInvite(meta.invite));
   return res.ok;
 }

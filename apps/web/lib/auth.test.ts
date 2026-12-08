@@ -4,6 +4,8 @@ import {
   firstNameFromMetadata,
   hasSupabaseAuthCookie,
   isValidInvite,
+  inviteStatus,
+  canonicalRedirect,
   needsProfileCheck,
   needsProxySession,
   originFrom,
@@ -163,6 +165,19 @@ describe("authRedirect", () => {
     },
   );
 
+  it.each(["/lesson/intro", "/lesson/sum-total"])(
+    "sends signed-out users from %s to signup with next",
+    (pathname) => {
+      expect(authRedirect({ ...anon, pathname })).toBe(
+        `/signup?next=${encodeURIComponent(pathname)}`,
+      );
+      expect(authRedirect({ ...noProfile, pathname })).toBe(
+        `/onboarding?next=${encodeURIComponent(pathname)}`,
+      );
+      expect(authRedirect({ ...full, pathname })).toBeNull();
+    },
+  );
+
   it("keeps the query string in next", () => {
     expect(authRedirect({ ...anon, pathname: "/review", search: "?a=1" })).toBe(
       `/login?next=${encodeURIComponent("/review?a=1")}`,
@@ -182,7 +197,8 @@ describe("authRedirect", () => {
   it.each([
     "/",
     "/dashboard",
-    "/lesson/intro",
+    "/lessons",
+    "/modules",
     "/pricing",
     "/daily",
     "/profiles-are-not-protected",
@@ -220,7 +236,8 @@ describe("needsProfileCheck", () => {
     expect(needsProfileCheck("/login")).toBe(true);
     expect(needsProfileCheck("/onboarding")).toBe(true);
     expect(needsProfileCheck("/")).toBe(false);
-    expect(needsProfileCheck("/lesson/intro")).toBe(false);
+    expect(needsProfileCheck("/lesson/intro")).toBe(true);
+    expect(needsProfileCheck("/lessons")).toBe(false);
   });
 });
 
@@ -265,24 +282,34 @@ describe("originFrom", () => {
     expect(
       originFrom(
         h({ "x-forwarded-host": "eg-git-x.vercel.app", "x-forwarded-proto": "https" }),
-        "https://excelguru.in",
+        "https://exceleazy.com",
       ),
     ).toBe("https://eg-git-x.vercel.app");
   });
 
   it("defaults localhost to http and other hosts to https", () => {
     expect(originFrom(h({ host: "localhost:3000" }), undefined)).toBe("http://localhost:3000");
-    expect(originFrom(h({ host: "excelguru.in" }), undefined)).toBe("https://excelguru.in");
+    expect(originFrom(h({ host: "exceleazy.com" }), undefined)).toBe("https://exceleazy.com");
   });
 
   it("falls back to the base URL, then localhost", () => {
-    expect(originFrom(h({}), "https://excelguru.in/")).toBe("https://excelguru.in");
+    expect(originFrom(h({}), "https://exceleazy.com/")).toBe("https://exceleazy.com");
     expect(originFrom(h({}), undefined)).toBe("http://localhost:3000");
   });
 
+  it("always uses the custom domain in production", () => {
+    expect(
+      originFrom(
+        h({ "x-forwarded-host": "excel-guru.vercel.app" }),
+        "https://excel-guru.vercel.app",
+        true,
+      ),
+    ).toBe("https://exceleazy.com");
+  });
+
   it("ignores malformed hosts and protocols", () => {
-    expect(originFrom(h({ host: "evil.com/path" }), "https://excelguru.in")).toBe(
-      "https://excelguru.in",
+    expect(originFrom(h({ host: "evil.com/path" }), "https://exceleazy.com")).toBe(
+      "https://exceleazy.com",
     );
     expect(
       originFrom(h({ host: "a.com", "x-forwarded-proto": "javascript" }), "https://b.com"),
@@ -321,5 +348,37 @@ describe("isValidInvite", () => {
   it("is closed when no code is configured", () => {
     expect(isValidInvite("", "")).toBe(false);
     expect(isValidInvite("anything", undefined)).toBe(false);
+  });
+});
+
+describe("inviteStatus", () => {
+  it("treats a blank code as no invite", () => {
+    expect(inviteStatus("", "excel-2026")).toBe("none");
+    expect(inviteStatus("   ", "excel-2026")).toBe("none");
+    expect(inviteStatus(undefined, "excel-2026")).toBe("none");
+    expect(inviteStatus("", undefined)).toBe("none");
+  });
+  it("accepts the right code and reports a wrong one", () => {
+    expect(inviteStatus(" EXCEL-2026 ", "excel-2026")).toBe("valid");
+    expect(inviteStatus("nope", "excel-2026")).toBe("invalid");
+    expect(inviteStatus("anything", undefined)).toBe("invalid");
+  });
+});
+
+describe("canonicalRedirect", () => {
+  it("moves production vercel.app hosts to the custom domain, keeping path and query", () => {
+    expect(canonicalRedirect("excel-guru.vercel.app", "/auth/callback?code=x", true)).toBe(
+      "https://exceleazy.com/auth/callback?code=x",
+    );
+    expect(canonicalRedirect("EXCEL-GURU.VERCEL.APP:443", "/", true)).toBe(
+      "https://exceleazy.com/",
+    );
+  });
+  it("leaves custom domains, previews and local dev alone", () => {
+    expect(canonicalRedirect("exceleazy.com", "/", true)).toBeNull();
+    expect(canonicalRedirect("www.exceleazy.com", "/", true)).toBeNull();
+    expect(canonicalRedirect(null, "/", true)).toBeNull();
+    expect(canonicalRedirect("eg-git-x.vercel.app", "/", false)).toBeNull();
+    expect(canonicalRedirect("localhost:3000", "/", false)).toBeNull();
   });
 });

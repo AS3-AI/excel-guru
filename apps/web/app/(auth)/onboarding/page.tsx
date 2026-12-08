@@ -6,7 +6,7 @@ import { OnboardingForm } from "../AuthForms";
 
 export const metadata: Metadata = {
   title: "Finish your profile",
-  description: "Complete your Excel Guru learner profile.",
+  description: "Complete your Excel Eazy learner profile.",
   robots: { index: false },
 };
 
@@ -26,7 +26,11 @@ export default async function OnboardingPage({
   const user = data.user;
   if (!user) redirect(`/login?next=${encodeURIComponent(next)}`);
   // RLS lets a learner read their own profile row.
-  const { data: profile } = await supabase.from("profiles").select("user_id").eq("user_id", user.id).maybeSingle();
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
   if (profile) redirect(next);
 
   const meta = user.user_metadata ?? {};
@@ -42,9 +46,18 @@ export default async function OnboardingPage({
         username={usernameError(suggested) ? "" : suggested}
         invite={invite}
       />
-      <form className="mt-s5 text-center text-ledger-sm text-muted" action="/auth/signout" method="post">
+      <form
+        className="mt-s5 text-center text-ledger-sm text-muted"
+        action="/auth/signout"
+        method="post"
+      >
         <span className="hint">Signed in as {user.email}. </span>
-        <button className="cursor-pointer border-0 bg-transparent p-0 [font:inherit] text-primary-strong underline underline-offset-[3px]" type="submit">Log out</button>
+        <button
+          className="cursor-pointer border-0 bg-transparent p-0 [font:inherit] text-primary-strong underline underline-offset-[3px]"
+          type="submit"
+        >
+          Log out
+        </button>
       </form>
     </div>
   );

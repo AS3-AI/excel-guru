@@ -7,3 +7,5 @@ pnpm-lock.yaml
 *.tsbuildinfo
 apps/web/next-env.d.ts
 scripts/fixtures/invalid-json/
+# Prettier is not idempotent on this file (a list continuation line gains indent every run)
+docs/SPEC.md

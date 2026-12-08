@@ -428,7 +428,7 @@ Copy mechanics, flows, page structure and the gamification model. Never copy the
 | `/` | Landing (hero with one highlighted word, stats bar, logo strip, testimonials, benefit sections, repeated CTAs, footer) | public | T1 |
 | `/dashboard` | Progress, next lesson, today's scores and streaks, projects, module grid (§2.4) | public; signed out shows 0 / 85 | Fri A+B |
 | `/modules/[slug]` ×15 | Breadcrumb, "x/N Lessons Completed", numbered list; incomplete lessons greyed | public | Fri B |
-| `/lesson/[id]` | The player (§3) | Intro free signed out; others need account, then premium | Thu–Fri A |
+| `/lesson/[id]` | The player (§3) | Every lesson needs an account (2 free), then premium | Thu–Fri A |
 | `/signup?completed=[id]`, `/login`, `/onboarding` | Sign-up after the first win; onboarding fills the profile when an auth user has no profile row | — | Fri B |
 | `/pricing` | Paywall (§2.3) | — | Sat B |
 | `/review` | Endless review cards + Suggested Practice (§8) | signed in | Sun A |
@@ -445,9 +445,9 @@ Copy mechanics, flows, page structure and the gamification model. Never copy the
 
 ### 2. User flows and exact rules
 
-**2.1 First visit.** Landing CTA "Start free — no sign-up" opens `/lesson/intro` directly. Progress lives in `localStorage`; the sidebar says "Log in to appear on the leaderboard".
+**2.1 First visit.** Every lesson, Intro included, needs an account. Landing CTAs link to `/lesson/intro`; a signed-out visitor is sent to `/signup?next=/lesson/intro` first (decided Dec 2026, replacing "Start free — no sign-up").
 
-**2.2 Sign-up after the first win.** Finishing Intro signed out redirects to `/signup?completed=intro`. Copy angle: create a free profile to save progress and unlock more lessons. Fields: first name, username, email, confirm email, password, plus Google. Testimonials sit beside the form. Signing up merges the local progress (`/api/progress/merge`).
+**2.2 Sign-up.** (No longer reached after a signed-out Intro, since 2.1 requires an account first.) Copy angle: create a free profile to save progress and unlock more lessons. Fields: first name, username, email, confirm email, password, plus Google. Testimonials sit beside the form. Signing up merges the local progress (`/api/progress/merge`).
 
 **2.3 Free tier and paywall.**
 

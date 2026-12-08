@@ -12,9 +12,17 @@ async function loadEntitlementAndProgress(
   userId: string,
 ) {
   const [profileRes, progressRes, subRes] = await Promise.all([
-    admin.from("profiles").select("first_name,is_premium,invited,group_id").eq("user_id", userId).maybeSingle(),
+    admin
+      .from("profiles")
+      .select("first_name,is_premium,invited,group_id")
+      .eq("user_id", userId)
+      .maybeSingle(),
     admin.from("lesson_progress").select("lesson_id").eq("user_id", userId),
-    admin.from("subscriptions").select("status,period_end").eq("user_id", userId).eq("status", "active"),
+    admin
+      .from("subscriptions")
+      .select("status,period_end")
+      .eq("user_id", userId)
+      .eq("status", "active"),
   ]);
 
   if (profileRes.error || progressRes.error || subRes.error) {
@@ -45,7 +53,7 @@ async function loadEntitlementAndProgress(
   const completedCount = (progressRes.data ?? []).length;
 
   return {
-    firstName: profileRes.data?.first_name ?? "Excel Guru Graduate",
+    firstName: profileRes.data?.first_name ?? "Excel Eazy Graduate",
     hasFullAccess,
     completedCount,
     totalLessons,
@@ -55,11 +63,14 @@ async function loadEntitlementAndProgress(
 
 export async function POST() {
   const session = await createClient();
-  const { data: { user } } = session ? await session.auth.getUser() : { data: { user: null } };
+  const {
+    data: { user },
+  } = session ? await session.auth.getUser() : { data: { user: null } };
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const admin = createAdminClient();
-  if (!admin) return NextResponse.json({ error: "Certificate service unavailable" }, { status: 503 });
+  if (!admin)
+    return NextResponse.json({ error: "Certificate service unavailable" }, { status: 503 });
 
   if (!(await rateLimit(admin, `certificate:${user.id}`, 10, 60))) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
@@ -73,11 +84,16 @@ export async function POST() {
   }
 
   if (!status.hasFullAccess) {
-    return NextResponse.json({ error: "PRO or invited access required to issue a certificate" }, { status: 403 });
+    return NextResponse.json(
+      { error: "PRO or invited access required to issue a certificate" },
+      { status: 403 },
+    );
   }
   if (status.completedCount < status.totalLessons) {
     return NextResponse.json(
-      { error: `Complete all ${status.totalLessons} lessons first (${status.completedCount}/${status.totalLessons} done)` },
+      {
+        error: `Complete all ${status.totalLessons} lessons first (${status.completedCount}/${status.totalLessons} done)`,
+      },
       { status: 403 },
     );
   }
@@ -139,11 +155,14 @@ export async function POST() {
 
 export async function GET(request: NextRequest) {
   const session = await createClient();
-  const { data: { user } } = session ? await session.auth.getUser() : { data: { user: null } };
+  const {
+    data: { user },
+  } = session ? await session.auth.getUser() : { data: { user: null } };
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const admin = createAdminClient();
-  if (!admin) return NextResponse.json({ error: "Certificate service unavailable" }, { status: 503 });
+  if (!admin)
+    return NextResponse.json({ error: "Certificate service unavailable" }, { status: 503 });
 
   const { data: cert, error } = await admin
     .from("certificates")
@@ -151,7 +170,8 @@ export async function GET(request: NextRequest) {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if (error) return NextResponse.json({ error: "Certificate service unavailable" }, { status: 500 });
+  if (error)
+    return NextResponse.json({ error: "Certificate service unavailable" }, { status: 500 });
   if (!cert) return NextResponse.json({ error: "No certificate issued yet" }, { status: 404 });
 
   if (request.nextUrl.searchParams.get("download") === "1") {
@@ -168,7 +188,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "image/svg+xml; charset=utf-8",
-        "Content-Disposition": `attachment; filename="excel-guru-certificate-${cert.credential_id}.svg"`,
+        "Content-Disposition": `attachment; filename="excel-eazy-certificate-${cert.credential_id}.svg"`,
         "Cache-Control": "no-store",
       },
     });
