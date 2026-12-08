@@ -1,8 +1,8 @@
 import type { Metadata, MetadataRoute } from "next";
 
 export const SITE_NAME = "Excel Eazy";
-/** Production custom domain. */
-export const SITE_ORIGIN = "https://exceleazy.com";
+/** Production custom domain: www is the primary domain in Vercel (the bare domain redirects to it). */
+export const SITE_ORIGIN = "https://www.exceleazy.com";
 export const DEFAULT_TAGLINE = "Learn Excel by typing real formulas";
 
 export const STATIC_METADATA = {
