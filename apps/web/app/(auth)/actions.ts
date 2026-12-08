@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import {
   INVITE_ERROR,
-  isValidInvite,
+  inviteStatus,
   ONBOARDING,
   originFrom,
   safeNext,
@@ -72,9 +72,15 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
   const { password: _pw, ...values } = raw;
   const next = safeNext(field(formData, "next"));
   const parsed = validateSignup(raw);
-  const inviteOk = isValidInvite(raw.invite);
-  if (!parsed.ok || !inviteOk) {
-    return { errors: { ...(parsed.ok ? {} : parsed.errors), ...(inviteOk ? {} : { invite: INVITE_ERROR }) }, values };
+  const invite = inviteStatus(raw.invite);
+  if (!parsed.ok || invite === "invalid") {
+    return {
+      errors: {
+        ...(parsed.ok ? {} : parsed.errors),
+        ...(invite === "invalid" ? { invite: INVITE_ERROR } : {}),
+      },
+      values,
+    };
   }
 
   const supabase = await createClient();
@@ -90,12 +96,19 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
     password,
     options: {
       emailRedirectTo: callbackUrl(await origin(), next),
-      data: { first_name: firstName, username, invite: raw.invite.trim() },
+      data: {
+        first_name: firstName,
+        username,
+        ...(invite === "valid" ? { invite: raw.invite.trim() } : {}),
+      },
     },
   });
   if (error) {
     if (error.code === "user_already_exists" || error.code === "email_exists") {
-      return { errors: { email: "An account with this email already exists. Log in instead." }, values };
+      return {
+        errors: { email: "An account with this email already exists. Log in instead." },
+        values,
+      };
     }
     if (error.code === "weak_password") return { errors: { password: error.message }, values };
     console.error("signup failed", error.code, error.message);
@@ -120,7 +133,8 @@ export async function signInWithGoogle(formData: FormData): Promise<void> {
   const invite = field(formData, "invite").trim();
   const supabase = await createClient();
   if (!supabase) redirect(`/login?error=unavailable`);
-  const redirectTo = callbackUrl(await origin(), next) + (invite ? `&invite=${encodeURIComponent(invite)}` : "");
+  const redirectTo =
+    callbackUrl(await origin(), next) + (invite ? `&invite=${encodeURIComponent(invite)}` : "");
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: { redirectTo },
@@ -140,9 +154,15 @@ export async function completeOnboarding(_prev: FormState, formData: FormData): 
   };
   const next = safeNext(field(formData, "next"));
   const parsed = validateProfile(values);
-  const inviteOk = isValidInvite(values.invite);
-  if (!parsed.ok || !inviteOk) {
-    return { errors: { ...(parsed.ok ? {} : parsed.errors), ...(inviteOk ? {} : { invite: INVITE_ERROR }) }, values };
+  const invite = inviteStatus(values.invite);
+  if (!parsed.ok || invite === "invalid") {
+    return {
+      errors: {
+        ...(parsed.ok ? {} : parsed.errors),
+        ...(invite === "invalid" ? { invite: INVITE_ERROR } : {}),
+      },
+      values,
+    };
   }
 
   const supabase = await createClient();
@@ -150,10 +170,17 @@ export async function completeOnboarding(_prev: FormState, formData: FormData): 
   const { data } = await supabase.auth.getUser();
   if (!data.user) redirect(`/login?next=${encodeURIComponent(next)}`);
 
-  const res = await createProfile(data.user, parsed.value);
+  const res = await createProfile(data.user, parsed.value, invite === "valid");
   if (!res.ok) {
-    if (res.reason === "username_taken") return { errors: { username: "That username is taken" }, values };
-    return { message: res.reason === "unavailable" ? UNAVAILABLE : "Could not save your profile. Please try again.", values };
+    if (res.reason === "username_taken")
+      return { errors: { username: "That username is taken" }, values };
+    return {
+      message:
+        res.reason === "unavailable"
+          ? UNAVAILABLE
+          : "Could not save your profile. Please try again.",
+      values,
+    };
   }
   redirect(next);
 }

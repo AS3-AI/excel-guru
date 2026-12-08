@@ -169,7 +169,7 @@ export function PricingClient({
         key: result.payload.key_id,
         subscription_id: result.payload.subscription_id,
         prefill: result.payload.prefill,
-        name: "Excel Guru",
+        name: "Excel Eazy",
         description: `${plan} premium access`,
         handler: () => setMessage("Payment received — activating premium…"),
       });

@@ -7,11 +7,11 @@ import { GoogleButton, SignupForm } from "../AuthForms";
 export const metadata: Metadata = {
   title: "Sign up",
   description:
-    "Create your free Excel Guru account to track your progress and learn Excel with real formulas.",
+    "Create your free Excel Eazy account to track your progress and learn Excel with real formulas.",
   openGraph: {
     title: "Sign up",
     description:
-      "Create your free Excel Guru account to track your progress and learn Excel with real formulas.",
+      "Create your free Excel Eazy account to track your progress and learn Excel with real formulas.",
   },
 };
 
@@ -47,9 +47,7 @@ export default async function SignupPage({
           </p>
         </>
       )}
-      <p className="hint">
-        Excel Guru is invite-only for now. No code? <Link href="/">Join the waitlist</Link>.
-      </p>
+      <p className="hint">Have an invite code? Enter it below to unlock every lesson for free.</p>
       <GoogleButton next={next} invite={invite} />
       <div className="my-s5 flex items-center gap-[12px] font-ledger-code text-ledger-xs font-medium tracking-[0.06em] text-muted uppercase before:flex-1 before:border-t before:border-solid before:border-border before:content-[''] after:flex-1 after:border-t after:border-solid after:border-border after:content-['']">
         or

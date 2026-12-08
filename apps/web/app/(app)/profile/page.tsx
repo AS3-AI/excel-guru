@@ -19,8 +19,9 @@ import {
 import { ProfileClient, type Milestone } from "./ProfileClient";
 
 export const metadata: Metadata = {
-  title: "Profile & Learning Stats — Excel Guru",
-  description: "Track your formula accuracy, daily streaks, leaderboard standing, and certificate progress.",
+  title: "Profile & Learning Stats — Excel Eazy",
+  description:
+    "Track your formula accuracy, daily streaks, leaderboard standing, and certificate progress.",
   robots: { index: false },
 };
 
@@ -62,20 +63,44 @@ export default async function ProfilePage() {
   const todayBounds = getIstDayUtcBounds(now);
 
   // Parallel fetch profile, progress, streaks, points, leaderboards, subscriptions, certificates
-  const [profileRes, progressRes, streakRes, pointsRes, pointsRankRes, streakRankRes, subRes, certRes] =
-    await Promise.all([
-      admin.from("profiles").select("*").eq("user_id", user.id).maybeSingle(),
-      admin
-        .from("lesson_progress")
-        .select("lesson_id,completed_at,first_try_accuracy,times_completed")
-        .eq("user_id", user.id),
-      admin.from("streaks").select("current,longest,last_active_date").eq("user_id", user.id).maybeSingle(),
-      admin.from("points_log").select("points,created_at").eq("user_id", user.id),
-      admin.from("leaderboard_points_today").select("rank,points").eq("user_id", user.id).maybeSingle(),
-      admin.from("leaderboard_streaks_today").select("rank,streak").eq("user_id", user.id).maybeSingle(),
-      admin.from("subscriptions").select("status,plan,period_end,provider").eq("user_id", user.id),
-      admin.from("certificates").select("credential_id,name,issued_at").eq("user_id", user.id).maybeSingle(),
-    ]);
+  const [
+    profileRes,
+    progressRes,
+    streakRes,
+    pointsRes,
+    pointsRankRes,
+    streakRankRes,
+    subRes,
+    certRes,
+  ] = await Promise.all([
+    admin.from("profiles").select("*").eq("user_id", user.id).maybeSingle(),
+    admin
+      .from("lesson_progress")
+      .select("lesson_id,completed_at,first_try_accuracy,times_completed")
+      .eq("user_id", user.id),
+    admin
+      .from("streaks")
+      .select("current,longest,last_active_date")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+    admin.from("points_log").select("points,created_at").eq("user_id", user.id),
+    admin
+      .from("leaderboard_points_today")
+      .select("rank,points")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+    admin
+      .from("leaderboard_streaks_today")
+      .select("rank,streak")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+    admin.from("subscriptions").select("status,plan,period_end,provider").eq("user_id", user.id),
+    admin
+      .from("certificates")
+      .select("credential_id,name,issued_at")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+  ]);
 
   const profile = profileRes.data ?? {
     first_name: user.user_metadata?.first_name ?? user.email?.split("@")[0] ?? "Learner",
@@ -114,7 +139,8 @@ export default async function ProfilePage() {
   const progressRows = progressRes.data ?? [];
   const completedIds = progressRows.map((r) => r.lesson_id);
   const completedCount = completedIds.length;
-  const progressPct = totalLessons > 0 ? Math.min(100, Math.round((completedCount / totalLessons) * 100)) : 0;
+  const progressPct =
+    totalLessons > 0 ? Math.min(100, Math.round((completedCount / totalLessons) * 100)) : 0;
 
   // Honest accuracy & learning rate
   const accuracy = computeAccuracySummary(progressRows);
@@ -190,7 +216,7 @@ export default async function ProfilePage() {
       icon: "award",
     },
     {
-      title: "Excel Guru Master",
+      title: "Excel Eazy Master",
       desc: `Completed all ${totalLessons} curriculum lessons`,
       unlocked: completedCount >= totalLessons,
       progressLabel: `${completedCount} / ${totalLessons}`,

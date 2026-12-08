@@ -169,7 +169,6 @@ export default async function LessonPage({ params }: Props) {
         next={stepSequence(lesson.steps.length)}
         nextLessonId={nextLessonId(id)}
         lessons={lessons}
-        signedOutIntro={!user && id === "intro"}
         signedIn={!!user}
         inviteNotice={inviteNotice}
       />

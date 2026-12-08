@@ -11,7 +11,7 @@ import {
 } from "./seo";
 
 describe("siteUrl", () => {
-  it("uses provided base URL or defaults to excelguru.in", () => {
+  it("uses provided base URL or defaults to exceleazy.com", () => {
     expect(siteUrl("/pricing", "https://excelguru.dev")).toBe("https://excelguru.dev/pricing");
     expect(siteUrl("pricing", "https://excelguru.dev")).toBe("https://excelguru.dev/pricing");
     expect(siteUrl("/", "https://excelguru.dev/")).toBe("https://excelguru.dev/");
@@ -24,13 +24,13 @@ describe("siteUrl", () => {
 
 describe("pageTitle", () => {
   it("formats title with site suffix", () => {
-    expect(pageTitle("Pricing & Plans")).toBe("Pricing & Plans — Excel Guru");
-    expect(pageTitle("SUM Function")).toBe("SUM Function — Excel Guru");
+    expect(pageTitle("Pricing & Plans")).toBe("Pricing & Plans — Excel Eazy");
+    expect(pageTitle("SUM Function")).toBe("SUM Function — Excel Eazy");
   });
 
   it("returns default brand title when empty", () => {
-    expect(pageTitle()).toBe("Excel Guru — Learn Excel by typing real formulas");
-    expect(pageTitle("")).toBe("Excel Guru — Learn Excel by typing real formulas");
+    expect(pageTitle()).toBe("Excel Eazy — Learn Excel by typing real formulas");
+    expect(pageTitle("")).toBe("Excel Eazy — Learn Excel by typing real formulas");
   });
 });
 
@@ -43,18 +43,18 @@ describe("buildMetadata", () => {
       baseUrl: "https://excelguru.dev",
     });
 
-    expect(meta.title).toBe("Help & FAQ — Excel Guru");
+    expect(meta.title).toBe("Help & FAQ — Excel Eazy");
     expect(meta.description).toBe("Get answers to frequently asked questions.");
     expect(meta.openGraph).toEqual({
-      title: "Help & FAQ — Excel Guru",
+      title: "Help & FAQ — Excel Eazy",
       description: "Get answers to frequently asked questions.",
       url: "https://excelguru.dev/help",
-      siteName: "Excel Guru",
+      siteName: "Excel Eazy",
       type: "website",
     });
     expect(meta.twitter).toEqual({
       card: "summary_large_image",
-      title: "Help & FAQ — Excel Guru",
+      title: "Help & FAQ — Excel Eazy",
       description: "Get answers to frequently asked questions.",
     });
     expect(meta.alternates?.canonical).toBe("https://excelguru.dev/help");
@@ -68,7 +68,7 @@ describe("buildMetadata", () => {
       noIndex: true,
     });
 
-    expect(meta.title).toBe("Log in — Excel Guru");
+    expect(meta.title).toBe("Log in — Excel Eazy");
     expect(meta.robots).toEqual({ index: false, follow: false });
   });
 
@@ -79,7 +79,7 @@ describe("buildMetadata", () => {
       noIndex: true,
     });
 
-    expect(meta.title).toBe("Learning Dashboard — Excel Guru");
+    expect(meta.title).toBe("Learning Dashboard — Excel Eazy");
     expect(meta.robots).toEqual({ index: false, follow: false });
     expect(meta.alternates).toBeUndefined();
     expect(meta.openGraph?.url).toBeUndefined();
@@ -93,15 +93,15 @@ describe("lessonMetadata", () => {
       "https://excelguru.dev",
     );
 
-    expect(meta.title).toBe("COUNT Function — Excel Guru");
+    expect(meta.title).toBe("COUNT Function — Excel Eazy");
     expect(meta.description).toContain("COUNT Function");
-    expect(meta.openGraph?.title).toBe("COUNT Function — Excel Guru");
+    expect(meta.openGraph?.title).toBe("COUNT Function — Excel Eazy");
     expect(meta.openGraph?.url).toBe("https://excelguru.dev/lesson/count-1");
   });
 
   it("returns noindex metadata when lesson is not found", () => {
     const meta = lessonMetadata(null);
-    expect(meta.title).toBe("Lesson not found — Excel Guru");
+    expect(meta.title).toBe("Lesson not found — Excel Eazy");
     expect(meta.robots).toEqual({ index: false, follow: false });
   });
 });
@@ -110,14 +110,14 @@ describe("moduleMetadata", () => {
   it("creates rich metadata for curriculum module", () => {
     const meta = moduleMetadata({ slug: "sum", title: "SUM", total: 9 }, "https://excelguru.dev");
 
-    expect(meta.title).toBe("SUM Excel Lessons — Excel Guru");
+    expect(meta.title).toBe("SUM Excel Lessons — Excel Eazy");
     expect(meta.description).toContain("9 interactive hands-on lessons");
     expect(meta.openGraph?.url).toBe("https://excelguru.dev/modules/sum");
   });
 
   it("returns noindex metadata when module is not found", () => {
     const meta = moduleMetadata(null);
-    expect(meta.title).toBe("Module not found — Excel Guru");
+    expect(meta.title).toBe("Module not found — Excel Eazy");
     expect(meta.robots).toEqual({ index: false, follow: false });
   });
 });

@@ -45,7 +45,6 @@ type Props = {
   next: number[];
   nextLessonId: string | null;
   lessons: LessonNavItem[];
-  signedOutIntro?: boolean;
   signedIn?: boolean;
   inviteNotice?: boolean;
 };
@@ -111,16 +110,11 @@ export function Player({
   next: _next,
   nextLessonId,
   lessons,
-  signedOutIntro = false,
   signedIn = false,
   inviteNotice = false,
 }: Props) {
   const router = useRouter();
-  const completionDestination = signedOutIntro
-    ? "/signup?completed=intro"
-    : nextLessonId
-      ? `/lesson/${nextLessonId}`
-      : "/";
+  const completionDestination = nextLessonId ? `/lesson/${nextLessonId}` : "/";
   useEffect(() => {
     if (signedIn) void mergeLocalProgress();
   }, [signedIn]);
@@ -881,8 +875,7 @@ export function Player({
               aria-keyshortcuts="Enter"
               onClick={() => router.push(completionDestination)}
             >
-              {nextLessonId || signedOutIntro ? "Continue" : "Finish"}{" "}
-              <span aria-hidden="true">⏎</span>
+              {nextLessonId ? "Continue" : "Finish"} <span aria-hidden="true">⏎</span>
             </button>
             <Link className={`btn pl-key ${plKeyClasses}`} href={MODULES_HREF}>
               All lessons

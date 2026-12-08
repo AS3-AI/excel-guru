@@ -8,7 +8,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     id: "overview",
     title: "1. Overview & Data Controller",
-    body: "Excel Guru is operated by [LEGAL NAME], located at [ADDRESS]. This Privacy Policy explains what personal data we collect, why we collect it, and how it is processed when you use our interactive spreadsheet learning platform. If you have any questions or data requests, contact us at [CONTACT EMAIL].",
+    body: "Excel Eazy is operated by [LEGAL NAME], located at [ADDRESS]. This Privacy Policy explains what personal data we collect, why we collect it, and how it is processed when you use our interactive spreadsheet learning platform. If you have any questions or data requests, contact us at [CONTACT EMAIL].",
   },
   {
     id: "supabase-data",
@@ -18,7 +18,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     id: "google-signin",
     title: "3. Google Sign-In",
-    body: "You may choose to register and sign in using Google OAuth via Supabase Auth. When you authenticate with Google, we receive your email address, basic profile name, and an authentication token to establish your Excel Guru account without requiring a separate password.",
+    body: "You may choose to register and sign in using Google OAuth via Supabase Auth. When you authenticate with Google, we receive your email address, basic profile name, and an authentication token to establish your Excel Eazy account without requiring a separate password.",
   },
   {
     id: "razorpay-payments",
@@ -56,12 +56,12 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     id: "agreement",
     title: "1. Agreement to Terms",
-    body: "By accessing or using Excel Guru (operated by [LEGAL NAME], [ADDRESS]), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the service. For inquiries, contact [CONTACT EMAIL].",
+    body: "By accessing or using Excel Eazy (operated by [LEGAL NAME], [ADDRESS]), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the service. For inquiries, contact [CONTACT EMAIL].",
   },
   {
     id: "disclaimer",
     title: "2. Educational Service & Microsoft Trademark Disclaimer",
-    body: "Excel Guru is an independent interactive educational platform. Microsoft and Excel are registered trademarks of Microsoft Corporation. Excel Guru is not endorsed by, sponsored by, or affiliated with Microsoft Corporation. All spreadsheet exercises and simulations are designed strictly for educational and instructional purposes.",
+    body: "Excel Eazy is an independent interactive educational platform. Microsoft and Excel are registered trademarks of Microsoft Corporation. Excel Eazy is not endorsed by, sponsored by, or affiliated with Microsoft Corporation. All spreadsheet exercises and simulations are designed strictly for educational and instructional purposes.",
   },
   {
     id: "accounts",
@@ -86,17 +86,17 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     id: "intellectual-property",
     title: "7. Intellectual Property",
-    body: "All lesson materials, custom curriculum structures, software code, graphic designs, and brand assets are the property of [LEGAL NAME] and Excel Guru, protected by applicable copyright and intellectual property laws.",
+    body: "All lesson materials, custom curriculum structures, software code, graphic designs, and brand assets are the property of [LEGAL NAME] and Excel Eazy, protected by applicable copyright and intellectual property laws.",
   },
   {
     id: "limitation-liability",
     title: "8. Limitation of Liability",
-    body: "To the maximum extent permitted by applicable law, [LEGAL NAME], Excel Guru, and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your access to or use of the platform.",
+    body: "To the maximum extent permitted by applicable law, [LEGAL NAME], Excel Eazy, and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your access to or use of the platform.",
   },
   {
     id: "governing-law",
     title: "9. Governing Law & Jurisdiction",
-    body: "These Terms shall be governed by and construed in accordance with the laws of India. Any disputes, claims, or controversies arising out of or relating to these Terms or the use of Excel Guru shall be subject to the exclusive jurisdiction of the competent courts in [CITY/STATE], India.",
+    body: "These Terms shall be governed by and construed in accordance with the laws of India. Any disputes, claims, or controversies arising out of or relating to these Terms or the use of Excel Eazy shall be subject to the exclusive jurisdiction of the competent courts in [CITY/STATE], India.",
   },
   {
     id: "contact-inquiries",

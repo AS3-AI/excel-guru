@@ -1,10 +1,12 @@
 // Pure auth helpers: form validation, username rules, redirect decisions.
 // No Next or Supabase imports, so everything here is unit-tested in auth.test.ts.
 
+import { SITE_ORIGIN } from "./seo";
+
 export const DEFAULT_AFTER_AUTH = "/lessons";
 
 /** Routes that need a signed-in learner with a profile row. */
-export const PROTECTED_PREFIXES = ["/profile", "/review", "/admin"] as const;
+export const PROTECTED_PREFIXES = ["/profile", "/review", "/admin", "/lesson"] as const;
 /** Pages that make no sense once signed in. */
 export const AUTH_PAGES = ["/login", "/signup"] as const;
 export const ONBOARDING = "/onboarding";
@@ -31,6 +33,8 @@ const RESERVED_USERNAMES = new Set([
   "verify",
   "excelguru",
   "excel_guru",
+  "exceleazy",
+  "excel_eazy",
   "staff",
   "moderator",
   "system",
@@ -42,13 +46,25 @@ const MAX_EMAIL = 254;
 const MAX_FIRST_NAME = 50;
 export const MIN_PASSWORD = 8;
 
-/** Invite-only signup: the shared code lives in the server-only INVITE_CODE env var. Unset = closed. */
+/** The shared invite code lives in the server-only INVITE_CODE env var. Unset = no code is valid. */
 export function isValidInvite(code: unknown, expected = process.env.INVITE_CODE): boolean {
   if (typeof code !== "string" || !expected?.trim()) return false;
   return code.trim().toLowerCase() === expected.trim().toLowerCase();
 }
 
-export const INVITE_ERROR = "That invite code isn't valid";
+/**
+ * The invite code is optional: blank = normal (free tier) account,
+ * valid = full access without paying, anything else is a typo to report.
+ */
+export function inviteStatus(
+  code: unknown,
+  expected = process.env.INVITE_CODE,
+): "none" | "valid" | "invalid" {
+  if (typeof code !== "string" || !code.trim()) return "none";
+  return isValidInvite(code, expected) ? "valid" : "invalid";
+}
+
+export const INVITE_ERROR = "That invite code isn't valid. Leave it blank to sign up without one.";
 const MAX_PASSWORD = 72; // bcrypt limit used by Supabase Auth
 
 export type FieldErrors<K extends string> = Partial<Record<K, string>>;
@@ -202,7 +218,8 @@ export function authRedirect({
   const nextParam = new URLSearchParams(search).get("next");
 
   if (isProtected(pathname)) {
-    if (!signedIn) return withNext("/login", here);
+    // Lesson links are what new visitors click, so they land on signup (which links to login).
+    if (!signedIn) return withNext(matches(pathname, ["/lesson"]) ? "/signup" : "/login", here);
     if (!hasProfile) return withNext(ONBOARDING, here);
     return null;
   }
@@ -221,14 +238,19 @@ function withNext(path: string, next: string): string {
   return `${path}?next=${encodeURIComponent(next)}`;
 }
 
+const isProduction = () => process.env.VERCEL_ENV === "production";
+
 /**
- * Origin for auth redirect URLs: the request's own origin (so Vercel preview
- * URLs work), falling back to NEXT_PUBLIC_BASE_URL, then localhost.
+ * Origin for auth redirect URLs. Production always uses the custom domain, so
+ * OAuth and email links never land on *.vercel.app. Elsewhere: the request's
+ * own origin (so Vercel preview URLs work), then NEXT_PUBLIC_BASE_URL, then localhost.
  */
 export function originFrom(
   get: (name: string) => string | null,
   baseUrl: string | undefined,
+  production = isProduction(),
 ): string {
+  if (production) return SITE_ORIGIN;
   const host = get("x-forwarded-host") ?? get("host");
   if (host && /^[a-z0-9.:-]+$/i.test(host)) {
     const proto =
@@ -238,6 +260,20 @@ export function originFrom(
   }
   if (baseUrl) return baseUrl.replace(/\/+$/, "");
   return "http://localhost:3000";
+}
+
+/**
+ * Production pages opened on a *.vercel.app host (the default project domain)
+ * get moved to the custom domain. Only vercel.app is matched, so a www/apex
+ * redirect configured in Vercel can never loop with this one.
+ */
+export function canonicalRedirect(
+  host: string | null,
+  pathAndSearch: string,
+  production = isProduction(),
+): string | null {
+  if (!production || !host?.toLowerCase().split(":")[0]?.endsWith(".vercel.app")) return null;
+  return `${SITE_ORIGIN}${pathAndSearch}`;
 }
 
 /** First name from OAuth metadata (Google sends full_name / name / given_name). */

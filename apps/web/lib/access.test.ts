@@ -7,9 +7,9 @@ import {
 } from "./access";
 
 describe("lesson access", () => {
-  it("allows Intro to a signed-out learner", () =>
+  it("sends a signed-out learner from Intro to signup", () =>
     expect(decideLessonAccess({ lessonId: "intro", userId: null, completedLessonIds: [] })).toEqual(
-      { allowed: true, reason: "ok" },
+      { allowed: false, reason: "signup" },
     ));
   it("sends signed-out learners from any other lesson to signup", () =>
     expect(decideLessonAccess({ lessonId: "sum", userId: null, completedLessonIds: [] })).toEqual({
@@ -66,10 +66,10 @@ describe("lesson access", () => {
     expect(
       decideLessonAccess({ lessonId: "sum", userId: null, completedLessonIds: ["sum"] }),
     ).toMatchObject({ reason: "signup" }));
-  it("allows Intro even when no user is signed in", () =>
+  it("requires signup for Intro even with local completions", () =>
     expect(
       decideLessonAccess({ lessonId: "intro", userId: null, completedLessonIds: ["intro"] }),
-    ).toMatchObject({ allowed: true }));
+    ).toMatchObject({ allowed: false, reason: "signup" }));
   it("allows any new lesson to a premium learner with zero prior completions", () =>
     expect(
       decideLessonAccess({ lessonId: "sum", userId: "u", completedLessonIds: [], premium: true }),

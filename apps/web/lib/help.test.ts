@@ -16,7 +16,9 @@ describe("HELP_SECTIONS", () => {
   });
 
   it("covers key learner topics", () => {
-    const allQuestions = HELP_SECTIONS.flatMap((s) => s.items.map((i) => i.q.toLowerCase())).join(" ");
+    const allQuestions = HELP_SECTIONS.flatMap((s) => s.items.map((i) => i.q.toLowerCase())).join(
+      " ",
+    );
     expect(allQuestions).toContain("free");
     expect(allQuestions).toContain("shortcut");
     expect(allQuestions).toContain("cancel");
@@ -25,7 +27,9 @@ describe("HELP_SECTIONS", () => {
   });
 
   it("explains how lessons work including Check, Show Answer, and Skip", () => {
-    const lessonItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) => i.q.toLowerCase().includes("how do lessons"));
+    const lessonItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) =>
+      i.q.toLowerCase().includes("how do lessons"),
+    );
     expect(lessonItem).toBeDefined();
     expect(lessonItem?.a).toContain("Check");
     expect(lessonItem?.a).toContain("Show Answer");
@@ -33,14 +37,18 @@ describe("HELP_SECTIONS", () => {
   });
 
   it("explains Mac vs Windows shortcuts", () => {
-    const shortcutItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) => i.q.toLowerCase().includes("mac vs windows"));
+    const shortcutItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) =>
+      i.q.toLowerCase().includes("mac vs windows"),
+    );
     expect(shortcutItem).toBeDefined();
     expect(shortcutItem?.a.toLowerCase()).toContain("mac");
     expect(shortcutItem?.a.toLowerCase()).toContain("windows");
   });
 
   it("states refund policy matching pricing page", () => {
-    const refundItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) => i.q.toLowerCase().includes("refund"));
+    const refundItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) =>
+      i.q.toLowerCase().includes("refund"),
+    );
     expect(refundItem).toBeDefined();
     expect(refundItem?.a).toContain("full refund if unhappy");
     expect(refundItem?.a).toContain("[CONTACT EMAIL]");
@@ -49,7 +57,9 @@ describe("HELP_SECTIONS", () => {
   });
 
   it("instructs to cancel via Pricing page → Manage / cancel subscription", () => {
-    const cancelItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) => i.q.toLowerCase().includes("cancel"));
+    const cancelItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) =>
+      i.q.toLowerCase().includes("cancel"),
+    );
     expect(cancelItem).toBeDefined();
     expect(cancelItem?.a).toContain("Pricing page → Manage / cancel subscription");
     expect(cancelItem?.a).not.toContain("Profile");
@@ -57,7 +67,9 @@ describe("HELP_SECTIONS", () => {
   });
 
   it("uses prices formatted from plans.ts", () => {
-    const plansItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) => i.q.toLowerCase().includes("free and premium"));
+    const plansItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) =>
+      i.q.toLowerCase().includes("free and premium"),
+    );
     expect(plansItem).toBeDefined();
     expect(plansItem?.a).toContain(formatPrice("INR", PLANS.INR.monthly));
     expect(plansItem?.a).toContain(formatPrice("INR", PLANS.INR.annual));
@@ -67,11 +79,13 @@ describe("HELP_SECTIONS", () => {
     const allAnswers = HELP_SECTIONS.flatMap((s) => s.items.map((i) => i.a)).join(" ");
     expect(allAnswers).toContain("[CONTACT EMAIL]");
     expect(allAnswers).not.toContain("support@excelguru.dev");
-    expect(allAnswers).not.toContain("support@excelguru.in");
+    expect(allAnswers).not.toContain("support@exceleazy.com");
   });
 
   it("does not claim unbuilt features in lesson descriptions", () => {
-    const freeItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) => i.q.toLowerCase().includes("free and premium"));
+    const freeItem = HELP_SECTIONS.flatMap((s) => s.items).find((i) =>
+      i.q.toLowerCase().includes("free and premium"),
+    );
     expect(freeItem).toBeDefined();
     expect(freeItem?.a).toContain("80+");
     expect(freeItem?.a).not.toContain("86");
@@ -94,7 +108,9 @@ describe("searchHelp", () => {
   it("finds matching questions by keyword", () => {
     const refundResults = searchHelp("refund");
     expect(refundResults.length).toBeGreaterThan(0);
-    expect(refundResults[0]?.q.toLowerCase() || refundResults[0]?.a.toLowerCase()).toContain("refund");
+    expect(refundResults[0]?.q.toLowerCase() || refundResults[0]?.a.toLowerCase()).toContain(
+      "refund",
+    );
   });
 
   it("returns all items when query is empty or whitespace", () => {

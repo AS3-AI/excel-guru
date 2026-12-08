@@ -4,11 +4,11 @@ import { SiteHeaderActions } from "./SiteHeaderActions";
 
 export function Logo() {
   return (
-    <Link className="logo" href="/" aria-label="Excel Guru home">
+    <Link className="logo" href="/" aria-label="Excel Eazy home">
       <span className="logo-mark" aria-hidden="true">
         fx
       </span>
-      Excel Guru
+      Excel Eazy
     </Link>
   );
 }
@@ -52,7 +52,7 @@ export function SiteFooter() {
           <span className="logo-mark" aria-hidden="true">
             fx
           </span>
-          © {new Date().getFullYear()} Excel Guru
+          © {new Date().getFullYear()} Excel Eazy
         </p>
         <nav aria-label="Footer">
           <Link href="/lesson/intro">Free lesson</Link>

@@ -252,7 +252,7 @@ function escapeXml(value: string): string {
 }
 
 /**
- * Generates a crisp Neobrutalist Excel Guru SVG certificate ready for download or printing.
+ * Generates a crisp Neobrutalist Excel Eazy SVG certificate ready for download or printing.
  */
 export function renderCertificateSvg(input: {
   recipientName: string;
@@ -271,7 +271,7 @@ export function renderCertificateSvg(input: {
   });
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-label="Excel Guru Certificate of Mastery for ${safeName}">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-label="Excel Eazy Certificate of Mastery for ${safeName}">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e3e1da" stroke-width="1" />
@@ -291,7 +291,7 @@ export function renderCertificateSvg(input: {
   <!-- Brand Mark -->
   <rect x="96" y="74" width="44" height="44" rx="8" fill="#107c41" stroke="#14201a" stroke-width="2.5" />
   <text x="118" y="103" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-style="italic" font-weight="700" font-size="22" fill="#ffffff">fx</text>
-  <text x="156" y="104" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-weight="800" font-size="26" fill="#14201a">Excel Guru</text>
+  <text x="156" y="104" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-weight="800" font-size="26" fill="#14201a">Excel Eazy</text>
 
   <!-- Credential Pill -->
   <rect x="820" y="77" width="272" height="38" rx="19" fill="#fdf5b0" stroke="#14201a" stroke-width="2" />
