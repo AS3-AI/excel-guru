@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   STATIC_METADATA,
   articleLd,
@@ -17,6 +17,15 @@ import {
 } from "./seo";
 
 describe("siteUrl", () => {
+  it("uses the custom domain in production even if NEXT_PUBLIC_BASE_URL is stale", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_BASE_URL", "https://excel-guru.vercel.app");
+    expect(siteUrl("/sitemap.xml")).toBe("https://www.exceleazy.com/sitemap.xml");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect(siteUrl("/sitemap.xml")).toBe("https://excel-guru.vercel.app/sitemap.xml");
+    vi.unstubAllEnvs();
+  });
+
   it("uses provided base URL or defaults to exceleazy.com", () => {
     expect(siteUrl("/pricing", "https://excelguru.dev")).toBe("https://excelguru.dev/pricing");
     expect(siteUrl("pricing", "https://excelguru.dev")).toBe("https://excelguru.dev/pricing");

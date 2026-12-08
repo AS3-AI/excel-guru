@@ -69,7 +69,11 @@ export const STATIC_METADATA = {
 } as const;
 
 export function siteUrl(path = "", customBase?: string): string {
-  const rawBase = customBase ?? (process.env.NEXT_PUBLIC_BASE_URL || SITE_ORIGIN);
+  // Production always uses the custom domain, so a stale NEXT_PUBLIC_BASE_URL (e.g. the
+  // vercel.app URL) can never leak into the sitemap, robots.txt or llms.txt.
+  const envBase =
+    process.env.VERCEL_ENV === "production" ? SITE_ORIGIN : process.env.NEXT_PUBLIC_BASE_URL;
+  const rawBase = customBase ?? (envBase || SITE_ORIGIN);
   const base = rawBase.replace(/\/+$/, "");
   if (!path) return base;
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
