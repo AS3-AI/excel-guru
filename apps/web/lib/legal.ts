@@ -8,7 +8,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     id: "overview",
     title: "1. Overview & Data Controller",
-    body: "Excel Eazy is operated by [LEGAL NAME], located at [ADDRESS]. This Privacy Policy explains what personal data we collect, why we collect it, and how it is processed when you use our interactive spreadsheet learning platform. If you have any questions or data requests, contact us at as3.ai.contact@gmail.com.",
+    body: "Excel Eazy is operated by as3.ai, located in Delhi, India. This Privacy Policy explains what personal data we collect, why we collect it, and how it is processed when you use our interactive spreadsheet learning platform. If you have any questions or data requests, contact us at as3.ai.contact@gmail.com.",
   },
   {
     id: "supabase-data",
@@ -48,7 +48,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     id: "contact",
     title: "9. Contact Us",
-    body: "If you have questions about this privacy policy, your personal data, or wish to request account deletion, please contact [LEGAL NAME] at as3.ai.contact@gmail.com, or by post at [ADDRESS].",
+    body: "If you have questions about this privacy policy, your personal data, or wish to request account deletion, please contact as3.ai at as3.ai.contact@gmail.com (Delhi, India).",
   },
 ];
 
@@ -56,7 +56,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     id: "agreement",
     title: "1. Agreement to Terms",
-    body: "By accessing or using Excel Eazy (operated by [LEGAL NAME], [ADDRESS]), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the service. For inquiries, contact as3.ai.contact@gmail.com.",
+    body: "By accessing or using Excel Eazy (operated by as3.ai, located in Delhi, India), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the service. For inquiries, contact as3.ai.contact@gmail.com.",
   },
   {
     id: "disclaimer",
@@ -86,21 +86,21 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     id: "intellectual-property",
     title: "7. Intellectual Property",
-    body: "All lesson materials, custom curriculum structures, software code, graphic designs, and brand assets are the property of [LEGAL NAME] and Excel Eazy, protected by applicable copyright and intellectual property laws.",
+    body: "All lesson materials, custom curriculum structures, software code, graphic designs, and brand assets are the property of as3.ai and Excel Eazy, protected by applicable copyright and intellectual property laws.",
   },
   {
     id: "limitation-liability",
     title: "8. Limitation of Liability",
-    body: "To the maximum extent permitted by applicable law, [LEGAL NAME], Excel Eazy, and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your access to or use of the platform.",
+    body: "To the maximum extent permitted by applicable law, as3.ai, Excel Eazy, and its operators shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your access to or use of the platform.",
   },
   {
     id: "governing-law",
     title: "9. Governing Law & Jurisdiction",
-    body: "These Terms shall be governed by and construed in accordance with the laws of India. Any disputes, claims, or controversies arising out of or relating to these Terms or the use of Excel Eazy shall be subject to the exclusive jurisdiction of the competent courts in [CITY/STATE], India.",
+    body: "These Terms shall be governed by and construed in accordance with the laws of India. Any disputes, claims, or controversies arising out of or relating to these Terms or the use of Excel Eazy shall be subject to the exclusive jurisdiction of the competent courts in Delhi, India.",
   },
   {
     id: "contact-inquiries",
     title: "10. Contact & Notices",
-    body: "For any notices, questions, or concerns regarding these Terms of Service, please contact [LEGAL NAME] by email at as3.ai.contact@gmail.com, or by post at [ADDRESS].",
+    body: "For any notices, questions, or concerns regarding these Terms of Service, please contact as3.ai by email at as3.ai.contact@gmail.com (Delhi, India).",
   },
 ];

@@ -58,13 +58,13 @@ describe("curriculum & SEO sprint regressions", () => {
     expect(missingSection?.result).toBe("Check ID");
   });
 
-  it("detects remaining owner placeholders in Help, Privacy, and Terms", () => {
+  it("has no unresolved owner placeholders in Help, Privacy, and Terms", () => {
     const text = [
       ...HELP_SECTIONS.flatMap((s) => s.items.map((i) => i.a)),
-      ...PRIVACY_SECTIONS.flatMap((s) => s.body),
-      ...TERMS_SECTIONS.flatMap((s) => s.body),
+      ...PRIVACY_SECTIONS.map((s) => s.body),
+      ...TERMS_SECTIONS.map((s) => s.body),
     ].join("\n");
     const found = [...new Set(text.match(PLACEHOLDER_RE) ?? [])].sort();
-    expect(found).toEqual(["[ADDRESS]", "[CITY/STATE]", "[LEGAL NAME]"]);
+    expect(found).toEqual([]);
   });
 });

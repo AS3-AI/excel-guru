@@ -57,11 +57,13 @@ describe("PRIVACY_SECTIONS", () => {
     expect(retention?.body).toContain("Profile");
   });
 
-  it("uses placeholders [LEGAL NAME], [ADDRESS] and approved contact email for owner details", () => {
+  it("uses approved operator name, location, and contact email in privacy policy", () => {
     const combined = PRIVACY_SECTIONS.map((s) => s.body).join(" ");
-    expect(combined).toContain("[LEGAL NAME]");
-    expect(combined).toContain("[ADDRESS]");
+    expect(combined).toContain("as3.ai");
+    expect(combined).toContain("Delhi, India");
     expect(combined).toContain("as3.ai.contact@gmail.com");
+    expect(combined).not.toContain("[LEGAL NAME]");
+    expect(combined).not.toContain("[ADDRESS]");
     expect(combined).not.toContain("[CONTACT EMAIL]");
   });
 
@@ -136,14 +138,16 @@ describe("TERMS_SECTIONS", () => {
     expect(lawSection).toBeDefined();
     const body = lawSection?.body ?? "";
     expect(body).toContain("laws of India");
-    expect(body).toContain("[CITY/STATE], India");
+    expect(body).toContain("Delhi, India");
   });
 
-  it("uses placeholders [LEGAL NAME], [ADDRESS] and approved contact email in terms", () => {
+  it("uses approved operator name, location, and contact email in terms", () => {
     const combined = TERMS_SECTIONS.map((s) => s.body).join(" ");
-    expect(combined).toContain("[LEGAL NAME]");
-    expect(combined).toContain("[ADDRESS]");
+    expect(combined).toContain("as3.ai");
+    expect(combined).toContain("Delhi, India");
     expect(combined).toContain("as3.ai.contact@gmail.com");
+    expect(combined).not.toContain("[LEGAL NAME]");
+    expect(combined).not.toContain("[ADDRESS]");
     expect(combined).not.toContain("[CONTACT EMAIL]");
   });
 
