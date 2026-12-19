@@ -53,15 +53,16 @@ describe("PRIVACY_SECTIONS", () => {
   it("provides account deletion on request by email", () => {
     const retention = PRIVACY_SECTIONS.find((s) => s.id === "retention-rights");
     expect(retention).toBeDefined();
-    expect(retention?.body).toContain("email to [CONTACT EMAIL]");
+    expect(retention?.body).toContain("email to as3.ai.contact@gmail.com");
     expect(retention?.body).toContain("Profile");
   });
 
-  it("uses placeholders [LEGAL NAME], [ADDRESS], [CONTACT EMAIL] for owner details", () => {
+  it("uses placeholders [LEGAL NAME], [ADDRESS] and approved contact email for owner details", () => {
     const combined = PRIVACY_SECTIONS.map((s) => s.body).join(" ");
     expect(combined).toContain("[LEGAL NAME]");
     expect(combined).toContain("[ADDRESS]");
-    expect(combined).toContain("[CONTACT EMAIL]");
+    expect(combined).toContain("as3.ai.contact@gmail.com");
+    expect(combined).not.toContain("[CONTACT EMAIL]");
   });
 
   it("does not contain invented support emails", () => {
@@ -138,11 +139,12 @@ describe("TERMS_SECTIONS", () => {
     expect(body).toContain("[CITY/STATE], India");
   });
 
-  it("uses placeholders [LEGAL NAME], [ADDRESS], [CONTACT EMAIL] in terms", () => {
+  it("uses placeholders [LEGAL NAME], [ADDRESS] and approved contact email in terms", () => {
     const combined = TERMS_SECTIONS.map((s) => s.body).join(" ");
     expect(combined).toContain("[LEGAL NAME]");
     expect(combined).toContain("[ADDRESS]");
-    expect(combined).toContain("[CONTACT EMAIL]");
+    expect(combined).toContain("as3.ai.contact@gmail.com");
+    expect(combined).not.toContain("[CONTACT EMAIL]");
   });
 
   it("does not contain invented support emails", () => {

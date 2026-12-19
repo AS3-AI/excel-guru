@@ -215,11 +215,15 @@ export default async function ModulesIndexPage() {
                           <span className="font-ledger-code text-ledger-xs text-muted whitespace-nowrap [@media(max-width:640px)]:hidden">
                             {isDone
                               ? `${Math.round((completion.first_try_accuracy ?? 0) * 100)}% first try`
-                              : !allowed
-                                ? "Pro"
-                                : lesson.id === "intro"
+                              : !user
+                                ? lesson.id === "intro"
                                   ? "Free"
-                                  : ""}
+                                  : "Preview"
+                                : !allowed
+                                  ? "Pro"
+                                  : lesson.id === "intro"
+                                    ? "Free"
+                                    : ""}
                           </span>
                           <Icon name="chevronRight" size={16} className="text-faint" />
                         </Link>

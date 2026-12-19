@@ -52,31 +52,34 @@
       "result": 4
     },
     {
-      "heading": "Look up to the left",
-      "text": "Earlier functions like VLOOKUP can only return values to the right of your lookup column. With XLOOKUP, your return range can sit anywhere. Here, the formula looks up bib `425` in column B and returns the runner name from column A on its left.",
+      "heading": "Can XLOOKUP return a value to the left?",
+      "text": "Yes. Unlike VLOOKUP, XLOOKUP lets the `return_array` sit to the left of the `lookup_array`. In this sample from the Excel Eazy lesson (names in `A2:A7`, roll numbers in `B2:B7`, and roll number `24` in `E2`), the formula searches column B and returns the matching name from column A. Verified in the Excel Eazy simulator; product behaviour matches Microsoft’s XLOOKUP reference.",
       "grid": [
-        ["Runner", "Bib", "Distance"],
-        ["Ananya", 204, 5],
-        ["Bilal", 318, 10],
-        ["Chloe", 425, 21],
-        ["Dan", 512, 10],
-        [null, 425, "Find Runner"]
+        ["Name", "Roll", "Score", "", "Lookup", "Result"],
+        ["Priya", 21, 78, "", 24, null],
+        ["Rahul", 22, 64, "", "", ""],
+        ["Sana", 23, 91, "", "", ""],
+        ["Tom", 24, 55, "", "", ""],
+        ["Uma", 25, 82, "", "", ""],
+        ["Vik", 26, 70, "", "", ""]
       ],
-      "formula": "=XLOOKUP(B6,B2:B5,A2:A5)",
-      "result": "Chloe"
+      "formula": "=XLOOKUP(E2,B2:B7,A2:A7)",
+      "result": "Tom"
     },
     {
-      "heading": "Handle missing values cleanly",
-      "text": "When a lookup value does not exist, Excel normally returns a `#N/A` error. You can use XLOOKUP’s fourth argument to show a friendly fallback message instead of wrapping your formula in `IFERROR`. In this example, searching for missing order `1099` returns `Not Found`.",
+      "heading": "Why does XLOOKUP return #N/A for a missing match?",
+      "text": "If `lookup_value` is not found in `lookup_array` and you omit the optional fourth argument (`if_not_found`), XLOOKUP returns `#N/A` (failure case: with `99` in `E2`, `=XLOOKUP(E2,B2:B7,A2:A7)` returns `#N/A`). Pass a fallback string as the fourth argument instead of wrapping the formula in `IFERROR` — for example, searching for missing roll number `99` returns `Check ID`.",
       "grid": [
-        ["Order ID", "Customer", "Status"],
-        [1001, "Amina", "Shipped"],
-        [1002, "Carlos", "Delivered"],
-        [1003, "Deepa", "Pending"],
-        [1099, "Find Status", null]
+        ["Name", "Roll", "Score", "", "Lookup", "Result"],
+        ["Priya", 21, 78, "", 99, null],
+        ["Rahul", 22, 64, "", "", ""],
+        ["Sana", 23, 91, "", "", ""],
+        ["Tom", 24, 55, "", "", ""],
+        ["Uma", 25, 82, "", "", ""],
+        ["Vik", 26, 70, "", "", ""]
       ],
-      "formula": "=XLOOKUP(A5,A2:A4,C2:C4,\"Not Found\")",
-      "result": "Not Found"
+      "formula": "=XLOOKUP(E2,B2:B7,A2:A7,\"Check ID\")",
+      "result": "Check ID"
     },
     {
       "heading": "Common mistake: Mismatched range sizes",

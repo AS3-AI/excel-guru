@@ -6,6 +6,7 @@ import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { SheetPreview } from "@/components/SheetPreview";
 import { paragraphs, pickExercise } from "@/lib/exercises";
+import { getArticles } from "@/lib/learn";
 import { getLesson, getSyllabus } from "@/lib/lessons";
 import { STATIC_METADATA, breadcrumbLd, faqLd } from "@/lib/seo";
 
@@ -39,6 +40,7 @@ const FAQ = [
 ];
 
 export default function ExercisesPage() {
+  const guideByLesson = new Map(getArticles().map((a) => [a.lessonId, a]));
   const levels = getSyllabus()
     .map((level) => ({
       title: level.title,
@@ -112,9 +114,16 @@ export default function ExercisesPage() {
                       </p>
                     ))}
                 </details>
-                <Link href={`/lesson/${ex.lessonId}`}>
-                  Practise {ex.lessonTitle} in the live sheet <Icon name="arrowRight" size={14} />
-                </Link>
+                <p className="flex flex-wrap items-center gap-s4">
+                  <Link href={`/lesson/${ex.lessonId}#sample-challenge`}>
+                    Practise {ex.lessonTitle} in the live sheet <Icon name="arrowRight" size={14} />
+                  </Link>
+                  {guideByLesson.get(ex.lessonId) && (
+                    <Link href={`/learn/${guideByLesson.get(ex.lessonId)!.slug}`}>
+                      Read the {guideByLesson.get(ex.lessonId)!.fn} guide
+                    </Link>
+                  )}
+                </p>
               </article>
             ))}
           </section>

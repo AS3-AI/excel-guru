@@ -199,11 +199,13 @@ describe("STATIC_METADATA", () => {
     expect(STATIC_METADATA.terms.description).toBeTruthy();
   });
 
-  it("describes realistic content with 80+ lessons and no unbuilt features", () => {
-    expect(STATIC_METADATA.landing.description).toContain("80+");
+  it("describes accurate published lesson count with no unbuilt features", () => {
+    expect(STATIC_METADATA.landing.description).toContain("67");
     expect(STATIC_METADATA.landing.description).not.toContain("86");
-    expect(STATIC_METADATA.pricing.description).toContain("80+");
+    expect(STATIC_METADATA.landing.description).not.toContain("80+");
+    expect(STATIC_METADATA.pricing.description).toContain("67");
     expect(STATIC_METADATA.pricing.description).not.toContain("86");
+    expect(STATIC_METADATA.pricing.description).not.toContain("80+");
     expect(STATIC_METADATA.pricing.description).not.toContain("real-data projects");
     expect(STATIC_METADATA.pricing.description).not.toContain("daily challenges");
     expect(STATIC_METADATA.pricing.description).not.toContain("verifiable certificate");

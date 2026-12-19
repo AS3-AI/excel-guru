@@ -5,7 +5,14 @@ import { ONBOARDING, originFrom, safeNext } from "@/lib/auth";
 import { supabasePublicEnv } from "@/lib/supabase/env";
 import { ensureProfile } from "@/lib/supabase/profile";
 
-const OTP_TYPES: readonly EmailOtpType[] = ["signup", "invite", "magiclink", "recovery", "email_change", "email"];
+const OTP_TYPES: readonly EmailOtpType[] = [
+  "signup",
+  "invite",
+  "magiclink",
+  "recovery",
+  "email_change",
+  "email",
+];
 
 // Landing point for Google OAuth (?code=) and email confirmation links
 // (?code= with PKCE, or ?token_hash=&type= with a custom email template).
@@ -49,7 +56,7 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
 
-  let error: unknown = null;
+  let error: unknown;
   if (code) {
     ({ error } = await supabase.auth.exchangeCodeForSession(code));
   } else if (tokenHash && type && OTP_TYPES.includes(type)) {

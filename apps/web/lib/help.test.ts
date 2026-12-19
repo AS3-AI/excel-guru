@@ -51,7 +51,7 @@ describe("HELP_SECTIONS", () => {
     );
     expect(refundItem).toBeDefined();
     expect(refundItem?.a).toContain("full refund if unhappy");
-    expect(refundItem?.a).toContain("[CONTACT EMAIL]");
+    expect(refundItem?.a).toContain("as3.ai.contact@gmail.com");
     expect(refundItem?.a).not.toContain("14-day");
     expect(refundItem?.a).not.toContain("14 days");
   });
@@ -75,9 +75,10 @@ describe("HELP_SECTIONS", () => {
     expect(plansItem?.a).toContain(formatPrice("INR", PLANS.INR.annual));
   });
 
-  it("uses the contact email placeholder instead of invented emails", () => {
+  it("uses the approved contact email", () => {
     const allAnswers = HELP_SECTIONS.flatMap((s) => s.items.map((i) => i.a)).join(" ");
-    expect(allAnswers).toContain("[CONTACT EMAIL]");
+    expect(allAnswers).toContain("as3.ai.contact@gmail.com");
+    expect(allAnswers).not.toContain("[CONTACT EMAIL]");
     expect(allAnswers).not.toContain("support@excelguru.dev");
     expect(allAnswers).not.toContain("support@exceleazy.com");
   });
@@ -87,8 +88,10 @@ describe("HELP_SECTIONS", () => {
       i.q.toLowerCase().includes("free and premium"),
     );
     expect(freeItem).toBeDefined();
-    expect(freeItem?.a).toContain("80+");
+    expect(freeItem?.a).toContain("67");
+    expect(freeItem?.a).toContain("12 curriculum levels");
     expect(freeItem?.a).not.toContain("86");
+    expect(freeItem?.a).not.toContain("80+");
     expect(freeItem?.a).not.toContain("real-data projects");
     expect(freeItem?.a).not.toContain("daily challenges");
     expect(freeItem?.a).not.toContain("verifiable certification");

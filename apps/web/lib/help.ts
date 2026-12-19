@@ -45,7 +45,7 @@ export const HELP_SECTIONS: HelpCategory[] = [
     items: [
       {
         q: "What is the difference between free and premium?",
-        a: `You can try introductory lessons completely free without entering card details. Creating a free account saves your learning progress and streak. Upgrading to Premium gives unlimited access to all 80+ interactive lessons across our 15 curriculum modules, starting at ${formatPrice("INR", PLANS.INR.monthly)}/month or ${formatPrice("INR", PLANS.INR.annual)}/year.`,
+        a: `Every lesson has a public preview you can read before signing up. Creating a free account unlocks two lessons (intro included) without entering card details and saves your progress and streak. Upgrading to Premium gives unlimited access to all 67 interactive lessons across our 12 curriculum levels, starting at ${formatPrice("INR", PLANS.INR.monthly)}/month or ${formatPrice("INR", PLANS.INR.annual)}/year.`,
         tags: ["free", "premium", "plans", "pricing"],
       },
       {
@@ -55,7 +55,7 @@ export const HELP_SECTIONS: HelpCategory[] = [
       },
       {
         q: "What is your refund policy?",
-        a: "Cancel any time · full refund if unhappy. If you are not satisfied with Excel Eazy for any reason, email us at [CONTACT EMAIL] for a full refund.",
+        a: "Cancel any time · full refund if unhappy. If you are not satisfied with Excel Eazy for any reason, email us at as3.ai.contact@gmail.com for a full refund.",
         tags: ["refund", "guarantee", "cancel"],
       },
     ],
@@ -76,12 +76,12 @@ export const HELP_SECTIONS: HelpCategory[] = [
       },
       {
         q: "How do I delete my account and personal data?",
-        a: "To request full deletion of your account and personal data, send an email to [CONTACT EMAIL]. We will promptly delete your records.",
+        a: "To request full deletion of your account and personal data, send an email to as3.ai.contact@gmail.com. We will promptly delete your records.",
         tags: ["delete", "privacy", "account"],
       },
       {
         q: "How do I contact support?",
-        a: "If you have questions, feedback, or need help with your account or billing, please email us at [CONTACT EMAIL].",
+        a: "If you have questions, feedback, or need help with your account or billing, please email us at as3.ai.contact@gmail.com.",
         tags: ["contact", "support", "email"],
       },
     ],

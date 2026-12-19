@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { STATIC_METADATA, faqLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
-import { MODULES } from "@/lib/modules";
-import { getOrder } from "@/lib/lessons";
+import { getLesson, getOrder, getSyllabus } from "@/lib/lessons";
+import { levelSlug } from "@/lib/nav-links";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
@@ -123,12 +123,6 @@ export const metadata: Metadata = {
   },
 };
 
-const FACTS = [
-  { value: "86", label: "lessons" },
-  { value: "15", label: "modules" },
-  { value: "2400+", label: "current users" },
-];
-
 // Functions taught in the lessons (from lesson titles in content/lessons).
 const FUNCTIONS = [
   "SUM",
@@ -161,7 +155,7 @@ const STEPS = [
   {
     col: "A",
     title: "Pick a lesson",
-    text: "Short lessons across 15 modules, from your first SUM to INDEX/MATCH and dynamic arrays.",
+    text: "Short lessons across 12 levels, from your first SUM to XLOOKUP, pivot tables and dynamic arrays.",
   },
   {
     col: "B",
@@ -200,7 +194,23 @@ const FAQ = [
 
 export default function Home() {
   const lessonOrder = getOrder();
-  const lessonTotal = MODULES.reduce((sum, m) => sum + m.total, 0);
+  const syllabus = getSyllabus();
+  const levelRows = syllabus.map((level, index) => {
+    const count = level.topics.filter((t) => !!t.lesson && !!getLesson(t.lesson)).length;
+    return {
+      slug: levelSlug(level.title),
+      title: level.title,
+      order: index + 1,
+      total: count,
+    };
+  });
+  const lessonTotal = levelRows.reduce((sum, l) => sum + l.total, 0);
+  const maxLessons = Math.max(1, ...levelRows.map((l) => l.total));
+  const facts = [
+    { value: String(lessonOrder.length), label: "lessons" },
+    { value: String(levelRows.length), label: "levels" },
+    { value: "2400+", label: "current users" },
+  ];
 
   return (
     <>
@@ -240,7 +250,7 @@ export default function Home() {
           [@media(max-width:640px)]:[&>div]:p-[var(--s2)_var(--s3)]"
                 data-reveal
               >
-                {FACTS.map((f) => (
+                {facts.map((f) => (
                   <div key={f.label}>
                     <dt className="num" data-count={f.value}>
                       {f.value}
@@ -378,20 +388,15 @@ export default function Home() {
                   >
                     {i === 0 && (
                       <>
-                        <div className="row">
-                          <span className="dot done">
-                            <Icon name="check" size={10} strokeWidth={3} />
-                          </span>
-                          SUM<small>9 lessons</small>
-                        </div>
-                        <div className="row on">
-                          <span className="dot" />
-                          COUNT<small>7 lessons</small>
-                        </div>
-                        <div className="row">
-                          <span className="dot" />
-                          Logical<small>7 lessons</small>
-                        </div>
+                        {levelRows.slice(0, 3).map((lvl, idx) => (
+                          <div key={lvl.slug} className={idx === 1 ? "row on" : "row"}>
+                            <span className={idx === 0 ? "dot done" : "dot"}>
+                              {idx === 0 && <Icon name="check" size={10} strokeWidth={3} />}
+                            </span>
+                            {lvl.title}
+                            <small>{lvl.total} lessons</small>
+                          </div>
+                        ))}
                       </>
                     )}
                     {i === 1 && (
@@ -442,7 +447,9 @@ export default function Home() {
           [@media(min-width:980px)]:top-[100px]"
               data-reveal
             >
-              <h2 id="curriculum">Fifteen modules, in the order you&apos;ll need them.</h2>
+              <h2 id="curriculum">
+                {levelRows.length} levels, in the order you&apos;ll need them.
+              </h2>
               <Doodle
                 name="cells"
                 className="d-cells float relative block w-[110px] m-[var(--s2)_0_var(--s5)]"
@@ -494,25 +501,28 @@ export default function Home() {
                 </span>
               </div>
               <ol>
-                {MODULES.map((m) => (
-                  <li key={m.slug} style={{ "--i": m.order } as React.CSSProperties}>
-                    <Link className={`st-row ${stRowClasses}`} href={`/modules/${m.slug}`}>
+                {levelRows.map((lvl) => (
+                  <li key={lvl.slug} style={{ "--i": lvl.order } as React.CSSProperties}>
+                    <Link className={`st-row ${stRowClasses}`} href={`/modules#${lvl.slug}`}>
                       <span
                         className="st-gutter num justify-center bg-surface-sunk text-muted text-[0.76rem] p-0!"
                         aria-hidden="true"
                       >
-                        {m.order + 1}
+                        {lvl.order + 1}
                       </span>
-                      <span className="st-name">{m.title}</span>
+                      <span className="st-name">{lvl.title}</span>
                       <span
                         className="st-n num relative justify-end tabular-nums
           [&_i]:absolute [&_i]:left-[10px] [&_i]:top-[50%] [&_i]:h-[8px] [&_i]:max-w-[calc(100%_-_52px)] [&_i]:mt-[-4px]
           [&_i]:[border:1.5px_solid_var(--ink)] [&_i]:rounded-[2px] [&_i]:bg-mint
           [@media(max-width:640px)]:[&_i]:hidden"
                       >
-                        {m.total}
+                        {lvl.total}
                         <span className="sr-only"> lessons</span>
-                        <i style={{ width: `${(m.total / 10) * 100}%` }} aria-hidden="true" />
+                        <i
+                          style={{ width: `${(lvl.total / maxLessons) * 100}%` }}
+                          aria-hidden="true"
+                        />
                       </span>
                     </Link>
                   </li>
@@ -523,11 +533,11 @@ export default function Home() {
                   className="st-gutter num justify-center bg-surface-sunk text-muted text-[0.76rem] p-0!"
                   aria-hidden="true"
                 >
-                  {MODULES.length + 2}
+                  {levelRows.length + 2}
                 </span>
                 <span className="st-name num">
                   <b aria-hidden="true">fx</b>
-                  <span aria-hidden="true">=SUM(B2:B{MODULES.length + 1})</span>
+                  <span aria-hidden="true">=SUM(B2:B{levelRows.length + 1})</span>
                   <span className="sr-only">Total</span>
                 </span>
                 <span
@@ -541,7 +551,7 @@ export default function Home() {
                 </span>
               </div>
               <p className="st-note m-0 p-[10px_14px] [border-top:1px_solid_var(--border)] bg-surface-warm text-muted text-ledger-sm">
-                Plus the free intro lesson.
+                Includes the intro lesson. Free accounts get 2 lessons.
               </p>
             </div>
           </div>

@@ -109,8 +109,32 @@ export default async function LearnArticlePage({ params }: { params: Promise<{ f
                   Formula: <code>{section.formula}</code> → {String(section.result)}
                 </p>
               )}
+              {article.slug === "xlookup" && section.heading.toLowerCase().includes("left") && (
+                <p className="mt-s3">
+                  <Link className="btn" href={`/lesson/${article.lessonId}#sample-challenge`}>
+                    Try the lookup challenge <Icon name="arrowRight" size={16} />
+                  </Link>
+                </p>
+              )}
             </section>
           ))}
+          {article.slug === "xlookup" && (
+            <p className="mt-s6 text-ledger-sm text-muted">
+              Reference:{" "}
+              <a
+                href="https://support.microsoft.com/en-us/excel/functions/xlookup-function"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Microsoft Support — XLOOKUP function
+              </a>
+              . Sample formulas above are verified in the Excel Eazy simulator.
+            </p>
+          )}
+          <p className="mt-s5 text-ledger-sm text-muted">
+            Want more hands-on drills? Browse all{" "}
+            <Link href="/excel-exercises">Excel practice exercises</Link>.
+          </p>
           {related.length > 0 && (
             <section>
               <h2>Related guides</h2>
@@ -128,8 +152,11 @@ export default async function LearnArticlePage({ params }: { params: Promise<{ f
           <span>
             Ready to try <b>{article.fn}</b> yourself?
           </span>
-          <Link className="btn" href={`/lesson/${article.lessonId}`}>
-            Continue to {article.fn} practice <Icon name="arrowRight" size={16} />
+          <Link className="btn" href={`/lesson/${article.lessonId}#sample-challenge`}>
+            {article.slug === "xlookup"
+              ? "Try the lookup challenge"
+              : `Continue to ${article.fn} practice`}{" "}
+            <Icon name="arrowRight" size={16} />
           </Link>
         </aside>
       </main>

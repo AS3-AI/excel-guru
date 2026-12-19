@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { createClient, createAdminClient, state } = vi.hoisted(() => ({
-  createClient: vi.fn(), createAdminClient: vi.fn(),
+  createClient: vi.fn(),
+  createAdminClient: vi.fn(),
   state: { active: false, groupPremium: false },
 }));
 vi.mock("../../../lib/supabase/server", () => ({ createClient }));
@@ -11,12 +12,25 @@ import { POST } from "./route";
 function mockAdmin() {
   return {
     from(table: string) {
-      const q: any = {
+      const q: Record<string, unknown> = {
         select: () => q,
         eq: () => q,
-        maybeSingle: async () => table === "profiles" ? { data: { email: "learner@example.com", group_id: state.groupPremium ? "group_1" : null }, error: null } : { data: { has_paid_access: state.groupPremium }, error: null },
+        maybeSingle: async () =>
+          table === "profiles"
+            ? {
+                data: {
+                  email: "learner@example.com",
+                  group_id: state.groupPremium ? "group_1" : null,
+                },
+                error: null,
+              }
+            : { data: { has_paid_access: state.groupPremium }, error: null },
         then(resolve: (v: unknown) => void) {
-          resolve(table === "subscriptions" ? { data: state.active ? [{ status: "active", period_end: null }] : [], error: null } : { data: [], error: null });
+          resolve(
+            table === "subscriptions"
+              ? { data: state.active ? [{ status: "active", period_end: null }] : [], error: null }
+              : { data: [], error: null },
+          );
         },
       };
       return q;
@@ -29,10 +43,22 @@ describe("checkout premium guard", () => {
     vi.stubEnv("PAYMENTS_ENABLED", "true");
     state.active = false;
     state.groupPremium = false;
-    createClient.mockResolvedValue({ auth: { getUser: async () => ({ data: { user: { id: "user_1", email: "learner@example.com" } } }) } });
+    createClient.mockResolvedValue({
+      auth: {
+        getUser: async () => ({ data: { user: { id: "user_1", email: "learner@example.com" } } }),
+      },
+    });
     createAdminClient.mockReturnValue(mockAdmin());
   });
-  async function post() { return POST(new Request("http://localhost/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: "annual", currency: "INR" }) })); }
+  async function post() {
+    return POST(
+      new Request("http://localhost/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan: "annual", currency: "INR" }),
+      }),
+    );
+  }
 
   it("returns already_premium for an active non-expiring subscription", async () => {
     state.active = true;

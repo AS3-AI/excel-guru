@@ -12,7 +12,7 @@ export const STATIC_METADATA = {
   landing: {
     title: `Learn Excel Online: Interactive Course & Practice Exercises | ${SITE_NAME}`,
     description:
-      "Learn Excel online by typing real formulas. 80+ interactive lessons and practice exercises with instant feedback, from SUM to VLOOKUP and pivot tables. Start free.",
+      "Learn Excel online by typing real formulas. 67 interactive lessons and practice exercises with instant feedback, from SUM to VLOOKUP and pivot tables. Start free.",
   },
   course: {
     title: "Excel Course for Beginners to Advanced: Full Syllabus",
@@ -26,7 +26,7 @@ export const STATIC_METADATA = {
   },
   pricing: {
     title: "Pricing & Plans",
-    description: "Unlock all 80+ interactive Excel lessons. Choose monthly or annual billing.",
+    description: "Unlock all 67 interactive Excel lessons. Choose monthly or annual billing.",
   },
   help: {
     title: "Help & FAQ",
@@ -168,37 +168,38 @@ export type BuildSitemapInput = {
 };
 
 export function buildSitemap(input: BuildSitemapInput): MetadataRoute.Sitemap {
-  const lastModified = input.now ?? new Date();
+  const lastModified = input.now;
   const learnSlugs = input.learnSlugs ?? input.articles?.map((a) => a.slug) ?? [];
+  const mod = lastModified ? { lastModified } : {};
 
   const entries: MetadataRoute.Sitemap = [
     {
       url: siteUrl("/", input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: siteUrl("/modules", input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: siteUrl("/excel-exercises", input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: siteUrl("/pricing", input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: siteUrl("/learn", input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -207,7 +208,7 @@ export function buildSitemap(input: BuildSitemapInput): MetadataRoute.Sitemap {
   for (const id of input.lessonIds ?? []) {
     entries.push({
       url: siteUrl(`/lesson/${id}`, input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "monthly",
       priority: 0.6,
     });
@@ -216,7 +217,7 @@ export function buildSitemap(input: BuildSitemapInput): MetadataRoute.Sitemap {
   for (const slug of learnSlugs) {
     entries.push({
       url: siteUrl(`/learn/${slug}`, input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "monthly",
       priority: 0.7,
     });
@@ -225,19 +226,19 @@ export function buildSitemap(input: BuildSitemapInput): MetadataRoute.Sitemap {
   entries.push(
     {
       url: siteUrl("/help", input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: siteUrl("/privacy", input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: siteUrl("/terms", input.baseUrl),
-      lastModified,
+      ...mod,
       changeFrequency: "yearly",
       priority: 0.5,
     },
@@ -374,13 +375,13 @@ export function buildLlmsTxt(input: {
     "",
     `> ${SITE_SUMMARY}`,
     "",
-    "Use it to learn Excel online, take a structured Excel course, or practise Excel exercises with instant answers. Lessons run in the browser (no Excel install needed), work on desktop and phone, and the first lessons are free. The formulas taught work the same in Google Sheets for almost every lesson.",
+    "Use it to learn Excel online, take a structured Excel course, or practise Excel exercises with instant answers. Lessons run in the browser (no Excel install needed) and work on desktop and phone. Every lesson has a public preview, and creating a free account unlocks two lessons (the intro included). The formulas taught work the same in Google Sheets for almost every lesson.",
     "",
     "## Start here",
     `- [Excel Eazy home](${u("/")}): learn Excel by typing real formulas, with instant feedback`,
     `- [Excel course syllabus](${u("/modules")}): ${STATIC_METADATA.course.description}`,
     `- [Excel practice exercises](${u("/excel-exercises")}): ${STATIC_METADATA.exercises.description}`,
-    `- [Pricing](${u("/pricing")}): free lessons, then monthly or annual plans`,
+    `- [Pricing](${u("/pricing")}): two lessons free with a free account, then monthly or annual plans`,
     "",
     "## Course outline",
     ...input.levels.map((l) => `- ${l.title}: ${l.topics.map((t) => t.title).join("; ")}`),

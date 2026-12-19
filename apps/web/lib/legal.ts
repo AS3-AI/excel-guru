@@ -8,7 +8,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     id: "overview",
     title: "1. Overview & Data Controller",
-    body: "Excel Eazy is operated by [LEGAL NAME], located at [ADDRESS]. This Privacy Policy explains what personal data we collect, why we collect it, and how it is processed when you use our interactive spreadsheet learning platform. If you have any questions or data requests, contact us at [CONTACT EMAIL].",
+    body: "Excel Eazy is operated by [LEGAL NAME], located at [ADDRESS]. This Privacy Policy explains what personal data we collect, why we collect it, and how it is processed when you use our interactive spreadsheet learning platform. If you have any questions or data requests, contact us at as3.ai.contact@gmail.com.",
   },
   {
     id: "supabase-data",
@@ -43,12 +43,12 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     id: "retention-rights",
     title: "8. Data Retention & Account Deletion",
-    body: "You maintain full control over your data. You may reset your lesson progress checkmarks at any time from your Profile. You have the right to request full deletion of your account and all associated personal data at any time by sending an email to [CONTACT EMAIL]. We will promptly delete your profile, progress history, and authentication records.",
+    body: "You maintain full control over your data. You may reset your lesson progress checkmarks at any time from your Profile. You have the right to request full deletion of your account and all associated personal data at any time by sending an email to as3.ai.contact@gmail.com. We will promptly delete your profile, progress history, and authentication records.",
   },
   {
     id: "contact",
     title: "9. Contact Us",
-    body: "If you have questions about this privacy policy, your personal data, or wish to request account deletion, please contact [LEGAL NAME] at [CONTACT EMAIL], or by post at [ADDRESS].",
+    body: "If you have questions about this privacy policy, your personal data, or wish to request account deletion, please contact [LEGAL NAME] at as3.ai.contact@gmail.com, or by post at [ADDRESS].",
   },
 ];
 
@@ -56,7 +56,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     id: "agreement",
     title: "1. Agreement to Terms",
-    body: "By accessing or using Excel Eazy (operated by [LEGAL NAME], [ADDRESS]), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the service. For inquiries, contact [CONTACT EMAIL].",
+    body: "By accessing or using Excel Eazy (operated by [LEGAL NAME], [ADDRESS]), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the service. For inquiries, contact as3.ai.contact@gmail.com.",
   },
   {
     id: "disclaimer",
@@ -71,7 +71,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     id: "subscriptions-billing",
     title: "4. Subscriptions, Renewals, Cancellation & Refunds",
-    body: "We offer free introductory access and paid Premium subscriptions (Monthly and Annual plans). Premium subscriptions automatically renew at the end of each billing cycle until cancelled. You can cancel your subscription at any time: go to the Pricing page → Manage / cancel subscription. If you cancel, your premium access lasts until the end of your current paid billing period. We offer a full refund if unhappy; cancel any time. To request a refund, contact us at [CONTACT EMAIL].",
+    body: "We offer free introductory access and paid Premium subscriptions (Monthly and Annual plans). Premium subscriptions automatically renew at the end of each billing cycle until cancelled. You can cancel your subscription at any time: go to the Pricing page → Manage / cancel subscription. If you cancel, your premium access lasts until the end of your current paid billing period. We offer a full refund if unhappy; cancel any time. To request a refund, contact us at as3.ai.contact@gmail.com.",
   },
   {
     id: "ai-disclaimer",
@@ -101,6 +101,6 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     id: "contact-inquiries",
     title: "10. Contact & Notices",
-    body: "For any notices, questions, or concerns regarding these Terms of Service, please contact [LEGAL NAME] by email at [CONTACT EMAIL], or by post at [ADDRESS].",
+    body: "For any notices, questions, or concerns regarding these Terms of Service, please contact [LEGAL NAME] by email at as3.ai.contact@gmail.com, or by post at [ADDRESS].",
   },
 ];

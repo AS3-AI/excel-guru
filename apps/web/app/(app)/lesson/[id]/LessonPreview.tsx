@@ -9,6 +9,7 @@ import { paragraphs, pickExercise } from "@/lib/exercises";
 import { getArticles } from "@/lib/learn";
 import { getLesson, getOrder, getSyllabus } from "@/lib/lessons";
 import { MODULES_HREF, levelSlug } from "@/lib/nav-links";
+import { SampleAnswerReveal } from "./SampleAnswerReveal";
 import { SITE_NAME, breadcrumbLd, siteUrl } from "@/lib/seo";
 
 /**
@@ -71,7 +72,7 @@ export function LessonPreview({ lesson }: { lesson: Lesson }) {
         {lesson.goal && <p className="lead">{lesson.goal}</p>}
         <p className="flex flex-wrap items-center gap-s3">
           <Link className="btn btn-lg" href={`/signup?next=${nextParam}`}>
-            Sign up free to start this lesson <Icon name="arrowRight" size={18} />
+            Sign up free (2 free lessons) <Icon name="arrowRight" size={18} />
           </Link>
           <Link href={`/login?next=${nextParam}`}>I have an account</Link>
         </p>
@@ -99,7 +100,7 @@ export function LessonPreview({ lesson }: { lesson: Lesson }) {
         )}
 
         {exercise && (
-          <>
+          <section id="sample-challenge" className="scroll-mt-[84px]">
             <h2>Try an exercise from this lesson</h2>
             {paragraphs(exercise.prompt).map((p, k) => (
               <p key={k}>
@@ -107,8 +108,7 @@ export function LessonPreview({ lesson }: { lesson: Lesson }) {
               </p>
             ))}
             <SheetPreview rows={exercise.rows} />
-            <details className="my-s3">
-              <summary className="cursor-pointer font-semibold">Show answer</summary>
+            <SampleAnswerReveal lessonId={lesson.id}>
               <p>
                 <code>{exercise.solution}</code>
               </p>
@@ -118,8 +118,8 @@ export function LessonPreview({ lesson }: { lesson: Lesson }) {
                     <RichText text={p} />
                   </p>
                 ))}
-            </details>
-          </>
+            </SampleAnswerReveal>
+          </section>
         )}
 
         {topics.length > 0 && (
@@ -146,7 +146,7 @@ export function LessonPreview({ lesson }: { lesson: Lesson }) {
 
         <p className="flex flex-wrap items-center gap-s3">
           <Link className="btn" href={`/signup?next=${nextParam}`}>
-            Start {lesson.title} free <Icon name="arrowRight" size={16} />
+            Create a free account to practise <Icon name="arrowRight" size={16} />
           </Link>
           <Link href="/excel-exercises">More Excel practice exercises</Link>
         </p>

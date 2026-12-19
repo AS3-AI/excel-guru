@@ -65,7 +65,7 @@ export default function HelpPage() {
               Questions, feedback, or something wrong with your account or billing? Email us at
             </p>
             <span className="mt-s2 inline-block font-ledger-code text-[1rem] font-semibold text-primary-strong">
-              [CONTACT EMAIL]
+              as3.ai.contact@gmail.com
             </span>
           </div>
         </section>

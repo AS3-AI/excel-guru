@@ -10,19 +10,36 @@ const { createAdminClient, state } = vi.hoisted(() => ({
     upserts: 0,
     profileWrites: 0,
     lastUpdatedAt: null as string | null,
-    lastUpsert: null as any,
-    lastProfileUpdate: null as any,
-    existingSubscription: null as any,
+    lastUpsert: null as Record<string, unknown> | null,
+    lastProfileUpdate: null as Record<string, unknown> | null,
+    existingSubscription: null as Record<string, unknown> | null,
   },
 }));
 vi.mock("../../../../lib/supabase/admin", () => ({ createAdminClient }));
 import { POST } from "./route";
 
 const secret = "test-secret";
-const body = JSON.stringify({ id: "evt_body_1", event: "subscription.activated", created_at: 1_700_000_000, payload: { subscription: { entity: { id: "sub_1", current_end: 1_800_000_000, notes: { userId: "user_1", plan: "annual" } } } } });
+const body = JSON.stringify({
+  id: "evt_body_1",
+  event: "subscription.activated",
+  created_at: 1_700_000_000,
+  payload: {
+    subscription: {
+      entity: {
+        id: "sub_1",
+        current_end: 1_800_000_000,
+        notes: { userId: "user_1", plan: "annual" },
+      },
+    },
+  },
+});
 const signature = createHmac("sha256", secret).update(body).digest("hex");
 
-const makeWebhookBody = (event: string, extraEntity: Record<string, unknown> = {}, extraTop: Record<string, unknown> = {}) =>
+const makeWebhookBody = (
+  event: string,
+  extraEntity: Record<string, unknown> = {},
+  extraTop: Record<string, unknown> = {},
+) =>
   JSON.stringify({
     event,
     created_at: 1_700_000_000,
@@ -42,30 +59,55 @@ const makeWebhookBody = (event: string, extraEntity: Record<string, unknown> = {
 
 function mockAdmin() {
   return {
-    auth: { admin: { getUserById: vi.fn(async (id: string) => {
-      if (state.mode === "unknown" || id === "bad-id") return { data: { user: null }, error: { status: 404, message: "User not found" } };
-      return { data: { user: { id: "user_1" } }, error: null };
-    }) } },
+    auth: {
+      admin: {
+        getUserById: vi.fn(async (id: string) => {
+          if (state.mode === "unknown" || id === "bad-id")
+            return { data: { user: null }, error: { status: 404, message: "User not found" } };
+          return { data: { user: { id: "user_1" } }, error: null };
+        }),
+      },
+    },
     from(table: string) {
-      const q: any = {
+      const q: {
+        lastUpsert?: Record<string, unknown>;
+        insert: () => Promise<{ error: { code: string } | null }>;
+        delete: () => { eq: () => Promise<{ error: null }> };
+        select: () => unknown;
+        eq: () => unknown;
+        maybeSingle: () => Promise<{ data: Record<string, unknown> | null; error: null }>;
+        upsert: (row: Record<string, unknown>) => Promise<{ error: { message: string } | null }>;
+        update: (payload: Record<string, unknown>) => { eq: () => Promise<{ error: null }> };
+        then: (resolve: (v: unknown) => void) => void;
+      } = {
         insert: async () => {
           if (state.inserted) return { error: { code: "23505" } };
           state.inserted = true;
           return { error: null };
         },
-        delete: () => ({ eq: async () => { state.deleted++; state.inserted = false; return { error: null }; } }),
+        delete: () => ({
+          eq: async () => {
+            state.deleted++;
+            state.inserted = false;
+            return { error: null };
+          },
+        }),
         select: () => q,
         eq: () => q,
-        maybeSingle: async () => table === "subscriptions" ? { data: state.existingSubscription ?? null, error: null } : { data: { group_id: null }, error: null },
-        upsert: async (row: any) => {
+        maybeSingle: async () =>
+          table === "subscriptions"
+            ? { data: state.existingSubscription ?? null, error: null }
+            : { data: { group_id: null }, error: null },
+        upsert: async (row: Record<string, unknown>) => {
           state.upserts++;
-          state.lastUpdatedAt = row.updated_at;
+          state.lastUpdatedAt = typeof row.updated_at === "string" ? row.updated_at : null;
           state.lastUpsert = row;
-          if (state.mode === "fail_once" && state.upserts === 1) return { error: { message: "db error" } };
+          if (state.mode === "fail_once" && state.upserts === 1)
+            return { error: { message: "db error" } };
           q.lastUpsert = row;
           return { error: null };
         },
-        update: (payload: any) => ({
+        update: (payload: Record<string, unknown>) => ({
           eq: async () => {
             state.profileWrites++;
             state.lastProfileUpdate = payload;
@@ -73,10 +115,29 @@ function mockAdmin() {
           },
         }),
         then(resolve: (v: unknown) => void) {
-          const subsData = state.lastUpsert && !(state.mode === "fail_once" && state.upserts === 1)
-            ? [{ status: state.lastUpsert.status, period_end: state.lastUpsert.period_end, plan: state.lastUpsert.plan }]
-            : (state.existingSubscription ? [{ status: state.existingSubscription.status, period_end: state.existingSubscription.period_end, plan: state.existingSubscription.plan }] : []);
-          resolve(table === "subscriptions" ? { data: subsData, error: null } : { data: { group_id: null }, error: null });
+          const subsData =
+            state.lastUpsert && !(state.mode === "fail_once" && state.upserts === 1)
+              ? [
+                  {
+                    status: state.lastUpsert.status,
+                    period_end: state.lastUpsert.period_end,
+                    plan: state.lastUpsert.plan,
+                  },
+                ]
+              : state.existingSubscription
+                ? [
+                    {
+                      status: state.existingSubscription.status,
+                      period_end: state.existingSubscription.period_end,
+                      plan: state.existingSubscription.plan,
+                    },
+                  ]
+                : [];
+          resolve(
+            table === "subscriptions"
+              ? { data: subsData, error: null }
+              : { data: { group_id: null }, error: null },
+          );
         },
       };
       return q;
@@ -85,7 +146,14 @@ function mockAdmin() {
 }
 
 function request(headerId = "some_unsigned_header_id", raw = body) {
-  return new Request("http://localhost/api/webhooks/razorpay", { method: "POST", headers: { "x-razorpay-signature": createHmac("sha256", secret).update(raw).digest("hex"), "x-razorpay-event-id": headerId }, body: raw });
+  return new Request("http://localhost/api/webhooks/razorpay", {
+    method: "POST",
+    headers: {
+      "x-razorpay-signature": createHmac("sha256", secret).update(raw).digest("hex"),
+      "x-razorpay-event-id": headerId,
+    },
+    body: raw,
+  });
 }
 
 describe("Razorpay webhook route", () => {
@@ -119,7 +187,13 @@ describe("Razorpay webhook route", () => {
     expect(state.upserts).toBe(0);
   });
   it("rejects a tampered signature", async () => {
-    const response = await POST(new Request("http://localhost", { method: "POST", headers: { "x-razorpay-signature": signature }, body: body.replace("activated", "cancelled") }));
+    const response = await POST(
+      new Request("http://localhost", {
+        method: "POST",
+        headers: { "x-razorpay-signature": signature },
+        body: body.replace("activated", "cancelled"),
+      }),
+    );
     expect(response.status).toBe(400);
   });
   it("acknowledges an unknown user without writes", async () => {
@@ -186,11 +260,17 @@ describe("Razorpay webhook route", () => {
 
   it("logs console.error when notes.plan is missing on subscription.activated", async () => {
     const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    const raw = makeWebhookBody("subscription.activated", { plan_id: "plan_123", notes: { userId: "user_1" } });
+    const raw = makeWebhookBody("subscription.activated", {
+      plan_id: "plan_123",
+      notes: { userId: "user_1" },
+    });
     const response = await POST(request("hdr", raw));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ received: true });
-    expect(consoleSpy).toHaveBeenCalledWith("Razorpay webhook ignored: missing notes", "subscription.activated");
+    expect(consoleSpy).toHaveBeenCalledWith(
+      "Razorpay webhook ignored: missing notes",
+      "subscription.activated",
+    );
     expect(state.upserts).toBe(0);
     expect(state.profileWrites).toBe(0);
     consoleSpy.mockRestore();
@@ -202,7 +282,10 @@ describe("Razorpay webhook route", () => {
     const response = await POST(request("hdr", raw));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ received: true });
-    expect(consoleSpy).toHaveBeenCalledWith("Razorpay webhook ignored: missing notes", "subscription.activated");
+    expect(consoleSpy).toHaveBeenCalledWith(
+      "Razorpay webhook ignored: missing notes",
+      "subscription.activated",
+    );
     expect(state.upserts).toBe(0);
     expect(state.profileWrites).toBe(0);
     consoleSpy.mockRestore();
@@ -242,7 +325,11 @@ describe("Razorpay webhook route", () => {
       period_end: null,
       plan: "annual",
     };
-    const olderActivated = makeWebhookBody("subscription.activated", {}, { created_at: 1_700_000_000 });
+    const olderActivated = makeWebhookBody(
+      "subscription.activated",
+      {},
+      { created_at: 1_700_000_000 },
+    );
     const response = await POST(request("hdr", olderActivated));
     expect(response.status).toBe(200);
     expect(state.upserts).toBe(0);
@@ -253,7 +340,9 @@ describe("Razorpay webhook route", () => {
     const raw = JSON.stringify({
       event: "subscription.authenticated",
       created_at: 1_700_000_000,
-      payload: { subscription: { entity: { id: "sub_1", notes: { userId: "user_1", plan: "annual" } } } },
+      payload: {
+        subscription: { entity: { id: "sub_1", notes: { userId: "user_1", plan: "annual" } } },
+      },
     });
     const response = await POST(request("hdr", raw));
     expect(response.status).toBe(200);
@@ -270,7 +359,9 @@ describe("Razorpay webhook route", () => {
     const raw = JSON.stringify({
       event: "subscription.pending",
       created_at: 1_700_000_000,
-      payload: { subscription: { entity: { id: "sub_1", notes: { userId: "user_1", plan: "annual" } } } },
+      payload: {
+        subscription: { entity: { id: "sub_1", notes: { userId: "user_1", plan: "annual" } } },
+      },
     });
     const response = await POST(request("hdr", raw));
     expect(response.status).toBe(200);
